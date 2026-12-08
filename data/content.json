@@ -1,0 +1,27 @@
+{
+  "nombre": "NOMBRE",
+  "puerta": { "titulo": "Feliz cumpleaños,\n¿estás preparada?", "pista": "toca la pantalla" },
+  "intro": "Mi querida {nombre}, hoy es un día muy especial porque celebramos tu vida.",
+  "galeria": {
+    "titulo": "Desde que nos conocemos",
+    "fotos": [
+      { "foto": "", "fecha": "2024-03-15", "frase": "El día que nos pasó X cosa" },
+      { "foto": "", "fecha": "2024-08-02", "frase": "Aquella vez que fuimos a X sitio" },
+      { "foto": "", "fecha": "2026-11-20", "frase": "Nuestra foto más reciente" }
+    ],
+    "final": "...y las que faltan por tomar"
+  },
+  "sobre": { "remitente": "LG", "texto": "Aquí va tu carta principal.\n\nEscríbela con calma, con detalles reales." },
+  "cupones": [
+    { "titulo": "Una salida a tu elección", "descripcion": "Cine, comida o lo que quieras." },
+    { "titulo": "Un helado", "descripcion": "Canjeable cuando quieras." }
+  ],
+  "buzon": {
+    "titulo": "Buzón de cartas",
+    "cartas": [
+      { "titulo": "Ábrela cuando necesites un abrazo", "texto": "Texto pendiente." },
+      { "titulo": "Ábrela cuando necesites una sonrisa", "texto": "Texto pendiente." },
+      { "titulo": "Ábrela cuando cumplas 21", "texto": "Texto pendiente.", "desbloqueo": "2028-01-01" }
+    ]
+  }
+}
