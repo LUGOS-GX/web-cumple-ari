@@ -59,5 +59,23 @@ p{line-height:1.6;max-width:34ch}
 .modal[hidden]{display:none}
 .modal-box{background:var(--negro);border:1px solid var(--rojo);width:min(94vw,480px);max-height:88vh;overflow:auto;padding:2rem 1.3rem 1.5rem;position:relative;text-align:center;display:grid;gap:1rem}
 .modal-x{position:absolute;top:.4rem;right:.8rem;background:none;border:0;color:var(--hueso);font-size:2rem;cursor:pointer}
+.tarta{width:220px;display:grid;justify-items:center}
+.velas{display:flex;gap:2.2rem;margin-bottom:-2px}
+.vela{position:relative;width:26px;height:64px;background:var(--hueso);color:var(--rojo);border:0;border-radius:3px 3px 0 0;
+  font:700 1.3rem var(--serif);cursor:pointer;margin-top:26px}
+.llama{position:absolute;left:50%;top:-24px;width:14px;height:22px;margin-left:-7px;background:radial-gradient(circle at 50% 70%,#fff 0,#ffb703 35%,var(--rojo) 80%);
+  border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:llama .35s ease-in-out infinite alternate;transform-origin:50% 100%;transition:opacity .4s,transform .4s}
+.llama.off{opacity:0;transform:scale(.2);animation:none}
+@keyframes llama{to{transform:scale(.9,1.08) rotate(3deg)}}
+.piso{width:100%;background:var(--rojo);border-radius:8px 8px 0 0}
+.p1{height:56px;background:linear-gradient(var(--hueso) 0 14px,var(--rojo) 14px)}
+.p2{height:70px;width:130%;background:linear-gradient(var(--hueso) 0 14px,var(--vino) 14px);border-radius:0 0 10px 10px;border-top:2px solid var(--negro)}
+.qbox{display:grid;gap:1rem;width:100%;justify-items:center}
+.pq{font:italic 600 1.55rem/1.2 var(--serif)}
+.ops{display:grid;gap:.6rem;width:100%}
+.op{font:inherit;text-align:left;color:var(--hueso);background:var(--carbon);border:1px solid #fff3;border-radius:8px;padding:.85rem 1rem;cursor:pointer;transition:background .2s}
+.op:disabled{cursor:default} .op.bien{background:var(--vino);border-color:var(--rojo)} .op.mal{border-color:#fff2;opacity:.5}
+.fb{font-weight:500;min-height:1.6em}
+.nota{font:2rem var(--mano);color:var(--rojo);animation:sube .6s ease both}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -37,6 +37,32 @@ const stub = (titulo, msg) => () => {
   $('h2', s).textContent = titulo; $('p', s).textContent = msg; $('button', s).onclick = next; return s;
 };
 
+/* ---------- confeti (canvas propio, sin librerías) ---------- */
+function confetti(n = 170) {
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20';
+  const d = devicePixelRatio || 1, W = cv.width = innerWidth * d, H = cv.height = innerHeight * d;
+  document.body.append(cv);
+  const ctx = cv.getContext('2d'), col = ['#d90429', '#6b0f1a', '#f5f0eb', '#ff4d6d', '#8b0a1f'];
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) n = 30;
+  const ps = Array.from({ length: n }, () => ({
+    x: W / 2 + (Math.random() - .5) * W * .3, y: H * .6,
+    vx: (Math.random() - .5) * 18 * d, vy: (-Math.random() * 20 - 8) * d,
+    w: (6 + Math.random() * 6) * d, h: (10 + Math.random() * 8) * d,
+    r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: col[Math.random() * col.length | 0]
+  }));
+  let t = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(p => {
+      p.vy += .35 * d; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if (++t < 260) requestAnimationFrame(tick); else cv.remove();
+  })();
+}
+
 /* ---------- escenas ---------- */
 const scenes = {
   gate() {
@@ -52,8 +78,82 @@ const scenes = {
     setTimeout(() => typewriter(h, txt, 60, () => { b.hidden = false; }), 600);
     return s;
   },
-  cake: stub('Nivel 1 · La tarta', 'Pendiente: velas soplables con el micrófono + confeti rojo.'),
-  quiz: stub('Nivel 2 · ¿Cuánto nos conocemos?', 'Pendiente: 5-6 preguntas.'),
+  cake() {
+    const T = C.tarta;
+    const s = el(`<section class="scene"><h2></h2>
+      <div class="tarta"><div class="velas">
+        <button class="vela" aria-label="Apagar vela"><b class="llama"></b>2</button>
+        <button class="vela" aria-label="Apagar vela"><b class="llama"></b>0</button></div>
+        <div class="piso p1"></div><div class="piso p2"></div></div>
+      <p class="hint" id="msg"></p>
+      <button class="btn" id="mic">🎤 Soplar</button>
+      <button class="btn" id="seguir" hidden>Seguir</button></section>`);
+    $('h2', s).textContent = T.titulo; $('#msg', s).textContent = T.pista; $('#seguir', s).onclick = next;
+    let done = false, stream;
+    const apagar = () => {
+      if (done) return; done = true;
+      stream && stream.getTracks().forEach(t => t.stop());
+      s.querySelectorAll('.llama').forEach(l => l.classList.add('off'));
+      $('h2', s).textContent = T.apagada; $('#msg', s).textContent = T.mensaje;
+      $('#mic', s).hidden = true; $('#seguir', s).hidden = false;
+      confetti();
+    };
+    s.querySelectorAll('.vela').forEach(v => v.onclick = apagar);
+    $('#mic', s).onclick = async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ac = new AudioContext(), an = ac.createAnalyser(); an.fftSize = 512;
+        ac.createMediaStreamSource(stream).connect(an);
+        const buf = new Uint8Array(an.fftSize); let fuerte = 0;
+        $('#msg', s).textContent = 'Te escucho... sopla fuerte';
+        (function loop() {
+          if (done) { ac.close(); return; }
+          an.getByteTimeDomainData(buf);
+          let sum = 0; for (const v of buf) sum += ((v - 128) / 128) ** 2;
+          fuerte = Math.sqrt(sum / buf.length) > .15 ? fuerte + 1 : 0;   // umbral y duración ajustables
+          fuerte > 15 ? apagar() : requestAnimationFrame(loop);
+        })();
+      } catch (e) { $('#msg', s).textContent = 'No pude usar el micrófono. Toca las velas para apagarlas.'; }
+    };
+    return s;
+  },
+  quiz() {
+    const Q = C.quiz, tot = Q.preguntas.length; let i = 0, ok = 0;
+    const s = el(`<section class="scene"><h2></h2><div class="qbox"></div></section>`);
+    $('h2', s).textContent = Q.titulo;
+    const box = $('.qbox', s);
+    const render = () => {
+      const q = Q.preguntas[i];
+      const cab = el(`<p class="hint"></p>`), tit = el(`<h3 class="pq"></h3>`), ops = el(`<div class="ops"></div>`);
+      const fb = el(`<p class="fb"></p>`), nota = el(`<p class="nota" hidden></p>`), nxt = el(`<button class="btn" hidden></button>`);
+      cab.textContent = `${i + 1} / ${tot}`; tit.textContent = q.pregunta;
+      nxt.textContent = i < tot - 1 ? 'Siguiente' : 'Ver resultado';
+      q.opciones.forEach((o, k) => {
+        const b = el(`<button class="op"></button>`); b.textContent = o;
+        b.onclick = () => {
+          const bien = q.correctas.includes(k); if (bien) ok++;
+          ops.querySelectorAll('.op').forEach(x => x.disabled = true);
+          b.classList.add(bien ? 'bien' : 'mal');
+          fb.textContent = bien ? (q.reaccion || '¡Correcto!') : Q.error;
+          if (bien && q.nota) { nota.textContent = q.nota; nota.hidden = false; }
+          nxt.hidden = false;
+        };
+        ops.append(b);
+      });
+      nxt.onclick = () => { i++; i < tot ? render() : fin(); };
+      box.replaceChildren(cab, tit, ops, fb, nota, nxt);
+    };
+    const fin = () => {
+      const r = el(`<h3 class="pq"></h3>`), m = el(`<p></p>`);
+      const rep = el(`<button class="btn ghost">Repetir quiz</button>`), seg = el(`<button class="btn">Seguir</button>`);
+      r.textContent = `${ok} de ${tot}`; m.textContent = ok === tot ? Q.perfecto : Q.mejorable;
+      rep.onclick = () => { i = 0; ok = 0; render(); }; seg.onclick = next;
+      box.replaceChildren(r, m, rep, seg);
+      if (ok === tot) confetti(90);
+    };
+    render();
+    return s;
+  },
   gallery() {
     const g = C.galeria;
     const s = el(`<section class="scene gallery"><h2></h2><div class="rail" tabindex="0"></div><p class="hint">desliza →</p><button class="btn ghost">Seguir</button></section>`);
