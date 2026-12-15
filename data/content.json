@@ -2,7 +2,7 @@
   "quiz": {
     "titulo": "Quiz del chismoso",
     "error": "¡Acuérdate bien!!!",
-    "perfecto": "ESOOOOO",
+    "perfecto": "ESOOOOO CRACK ÍDOLA MÁSTER",
     "mejorable": "Mucho tiktok frie el cerebro...",
     "preguntas": [
       { "pregunta": "¿Qué es más probable que ocurra en una salida al cine?",
@@ -17,7 +17,7 @@
         "opciones": ["Más de 6", "2", "Apenas ve la botella", "Zzz"], "correctas": [3], "reaccion": "Esta era irónica." }
     ]
   },
-  "tarta": { "titulo": "Pide un deseo", "pista": "Sopla con el micrófono o toca las velas", "apagada": "¡Feliz cumpleaños!", "mensaje": "Ojalá ese deseo se cumpla." },
+  "tarta": { "titulo": "Pide un deseo", "pista": "Sopla con el micrófono o toca las velas", "apagada": "¡Feliz cumpleaños!", "mensaje": "Ojalá todo lo que pidas se haga realidad..." },
   "nombre": "Ari",
   "puerta": { "titulo": "Feliz cumpleaños,\n¿estás preparada?", "pista": "toca la pantalla" },
   "intro": "Mi querida {nombre}, hoy es un día muy especial porque celebramos tu vida.",

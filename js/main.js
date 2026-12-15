@@ -100,20 +100,42 @@ const scenes = {
     };
     s.querySelectorAll('.vela').forEach(v => v.onclick = apagar);
     $('#mic', s).onclick = async () => {
+      const btn = $('#mic', s), msg = $('#msg', s);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        msg.textContent = 'El micrófono solo funciona con HTTPS (o localhost). Toca las velas para apagarlas.'; return;
+      }
+      btn.disabled = true;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const ac = new AudioContext(), an = ac.createAnalyser(); an.fftSize = 512;
+        // sin filtros: el supresor de ruido del navegador elimina justo el sonido de un soplido
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        const AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+        await ac.resume();
+        const an = ac.createAnalyser(); an.fftSize = 1024;
         ac.createMediaStreamSource(stream).connect(an);
-        const buf = new Uint8Array(an.fftSize); let fuerte = 0;
-        $('#msg', s).textContent = 'Te escucho... sopla fuerte';
+        const buf = new Float32Array(an.fftSize), medidor = el(`<div class="medidor"><i></i></div>`);
+        btn.replaceWith(medidor);
+        msg.textContent = 'Te escucho... sopla fuerte hacia el micrófono';
+        let base = 0, frames = 0, fuerte = 0;
         (function loop() {
           if (done) { ac.close(); return; }
-          an.getByteTimeDomainData(buf);
-          let sum = 0; for (const v of buf) sum += ((v - 128) / 128) ** 2;
-          fuerte = Math.sqrt(sum / buf.length) > .15 ? fuerte + 1 : 0;   // umbral y duración ajustables
-          fuerte > 15 ? apagar() : requestAnimationFrame(loop);
+          an.getFloatTimeDomainData(buf);
+          let sum = 0; for (const v of buf) sum += v * v;
+          const rms = Math.sqrt(sum / buf.length);
+          if (frames < 40) { base = Math.max(base, rms); frames++; }          // ~0,7 s midiendo el ruido de fondo
+          else {
+            const umbral = Math.max(base * 3, base + 0.04, 0.05);
+            fuerte = rms > umbral ? fuerte + 1 : Math.max(0, fuerte - 1);
+            if (fuerte > 12) return apagar();
+          }
+          $('i', medidor).style.width = Math.min(100, rms * 400) + '%';
+          requestAnimationFrame(loop);
         })();
-      } catch (e) { $('#msg', s).textContent = 'No pude usar el micrófono. Toca las velas para apagarlas.'; }
+      } catch (e) {
+        btn.disabled = false;
+        msg.textContent = e.name === 'NotAllowedError' ? 'Sin permiso de micrófono. Toca las velas para apagarlas.'
+          : e.name === 'NotFoundError' ? 'No encontré un micrófono. Toca las velas para apagarlas.'
+          : 'No pude usar el micrófono. Toca las velas para apagarlas.';
+      }
     };
     return s;
   },
@@ -169,7 +191,24 @@ const scenes = {
     $('.frase', fin).textContent = g.final; rail.append(fin);
     return s;
   },
-  playlist: stub('Nivel 4 · La playlist', 'Pendiente: Mist y Chase Atlantic con una frase por canción.'),
+  playlist() {
+    const P = C.playlist;
+    const s = el(`<section class="scene"><h2></h2><p class="sub"></p>
+      <iframe class="embed" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="temas"></div>
+      <a class="btn" target="_blank" rel="noopener">Abrir en Spotify</a>
+      <button class="btn ghost">Seguir</button></section>`);
+    $('h2', s).textContent = P.titulo; $('.sub', s).textContent = P.descripcion;
+    $('iframe', s).src = `https://open.spotify.com/embed/playlist/${P.id}?utm_source=generator&theme=0`;
+    $('a.btn', s).href = `https://open.spotify.com/playlist/${P.id}`;
+    P.canciones.forEach(c => {
+      const t = el(`<div class="tema"><b></b><small></small><p></p></div>`);
+      $('b', t).textContent = c.cancion; $('small', t).textContent = c.artista; $('p', t).textContent = c.frase;
+      $('.temas', s).append(t);
+    });
+    $('button', s).onclick = next;
+    return s;
+  },
   letter() {
     const s = el(`<section class="scene"><p class="hint">toca el sobre</p><div class="sobre" role="button" tabindex="0"><span></span></div><button class="btn" hidden>Seguir</button></section>`);
     $('span', s).textContent = `De: ${C.sobre.remitente} para ${C.nombre}`;
@@ -212,5 +251,6 @@ function openBuzon() {
 }
 
 /* ---------- arranque ---------- */
-fetch('data/content.json').then(r => r.json()).then(d => { C = d; go(0); })
+Promise.all(['content', 'playlist'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
+  .then(([d, p]) => { C = d; C.playlist = p; go(0); })
   .catch(() => stage.textContent = 'No se pudo cargar content.json (abre con un servidor local, no con doble clic).');
