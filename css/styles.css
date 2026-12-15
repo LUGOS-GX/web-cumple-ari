@@ -86,5 +86,18 @@ p{line-height:1.6;max-width:34ch}
 .tema b{display:block;font:italic 600 1.25rem var(--serif)} .tema small{opacity:.6}
 .tema p{font:1.3rem/1.2 var(--mano);margin-top:.4rem;max-width:none}
 a.btn{text-decoration:none;display:inline-block}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.tabla-wrap{width:100%;overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla th,.tabla td{padding:.45rem .6rem;border-bottom:1px solid #fff2}
+.tabla td:first-child{text-align:left;opacity:.8} .tabla .si{color:var(--hueso)} .tabla .no{color:var(--rojo)}
+.tabla tfoot th{border-top:2px solid var(--rojo);color:var(--rojo)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mini{aspect-ratio:1;padding:0;border:0;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,var(--vino),var(--negro))}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.grande{display:grid;gap:.7rem}
+.grande .foto{aspect-ratio:1;background:linear-gradient(135deg,var(--vino),var(--negro));overflow:hidden}
+.grande .foto img{width:100%;height:100%;object-fit:contain;display:block}
+.grande .fecha{font-size:.8rem;opacity:.6;max-width:none} .grande .desc{font:1.35rem/1.25 var(--mano);max-width:none}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

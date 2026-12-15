@@ -1,9 +1,5 @@
 {
   "titulo": "Para ti",
   "descripcion": "Sin ningún motivo específico más que me dan tus vibras, me recuerdan a ti o tú me las enseñaste.",
-  "id": "67sEA5nA96oKaT5Qq6CDam",
-  "canciones": [
-    { "cancion": "Nombre de la canción", "artista": "Mist", "frase": "Tu frase para esta canción." },
-    { "cancion": "Nombre de la canción", "artista": "Chase Atlantic", "frase": "Tu frase para esta canción." }
-  ]
+  "id": "67sEA5nA96oKaT5Qq6CDam"
 }

@@ -1,0 +1,42 @@
+{
+  "whatsapp": {
+    "numero": "+584121189707",
+    "boton": "Luisito",
+    "texto": "DIOS MÍO LUIS ERES DEMASIADO ARRECHO WOW"
+  },
+  "galeria": {
+    "titulo": "Galería",
+    "fotos": [
+      {
+        "foto": "",
+        "fecha": "2025-02-10",
+        "descripcion": "Descripción de la foto extra 1"
+      },
+      {
+        "foto": "",
+        "fecha": "2025-05-21",
+        "descripcion": "Descripción de la foto extra 2"
+      },
+      {
+        "foto": "",
+        "fecha": "2025-09-14",
+        "descripcion": "Descripción de la foto extra 3"
+      },
+      {
+        "foto": "",
+        "fecha": "2026-01-30",
+        "descripcion": "Descripción de la foto extra 4"
+      },
+      {
+        "foto": "",
+        "fecha": "2026-06-08",
+        "descripcion": "Descripción de la foto extra 5"
+      },
+      {
+        "foto": "",
+        "fecha": "2026-10-03",
+        "descripcion": "Descripción de la foto extra 6"
+      }
+    ]
+  }
+}

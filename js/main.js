@@ -95,7 +95,7 @@ const scenes = {
       stream && stream.getTracks().forEach(t => t.stop());
       s.querySelectorAll('.llama').forEach(l => l.classList.add('off'));
       $('h2', s).textContent = T.apagada; $('#msg', s).textContent = T.mensaje;
-      $('#mic', s).hidden = true; $('#seguir', s).hidden = false;
+      s.querySelector('#mic, .medidor')?.remove(); $('#seguir', s).hidden = false;
       confetti();
     };
     s.querySelectorAll('.vela').forEach(v => v.onclick = apagar);
@@ -114,7 +114,7 @@ const scenes = {
         ac.createMediaStreamSource(stream).connect(an);
         const buf = new Float32Array(an.fftSize), medidor = el(`<div class="medidor"><i></i></div>`);
         btn.replaceWith(medidor);
-        msg.textContent = 'Te escucho... sopla fuerte hacia el micrófono';
+        msg.textContent = 'Te escucho... sopla fuerte hacia el micrófono, o toca las velas';
         let base = 0, frames = 0, fuerte = 0;
         (function loop() {
           if (done) { ac.close(); return; }
@@ -139,43 +139,7 @@ const scenes = {
     };
     return s;
   },
-  quiz() {
-    const Q = C.quiz, tot = Q.preguntas.length; let i = 0, ok = 0;
-    const s = el(`<section class="scene"><h2></h2><div class="qbox"></div></section>`);
-    $('h2', s).textContent = Q.titulo;
-    const box = $('.qbox', s);
-    const render = () => {
-      const q = Q.preguntas[i];
-      const cab = el(`<p class="hint"></p>`), tit = el(`<h3 class="pq"></h3>`), ops = el(`<div class="ops"></div>`);
-      const fb = el(`<p class="fb"></p>`), nota = el(`<p class="nota" hidden></p>`), nxt = el(`<button class="btn" hidden></button>`);
-      cab.textContent = `${i + 1} / ${tot}`; tit.textContent = q.pregunta;
-      nxt.textContent = i < tot - 1 ? 'Siguiente' : 'Ver resultado';
-      q.opciones.forEach((o, k) => {
-        const b = el(`<button class="op"></button>`); b.textContent = o;
-        b.onclick = () => {
-          const bien = q.correctas.includes(k); if (bien) ok++;
-          ops.querySelectorAll('.op').forEach(x => x.disabled = true);
-          b.classList.add(bien ? 'bien' : 'mal');
-          fb.textContent = bien ? (q.reaccion || '¡Correcto!') : Q.error;
-          if (bien && q.nota) { nota.textContent = q.nota; nota.hidden = false; }
-          nxt.hidden = false;
-        };
-        ops.append(b);
-      });
-      nxt.onclick = () => { i++; i < tot ? render() : fin(); };
-      box.replaceChildren(cab, tit, ops, fb, nota, nxt);
-    };
-    const fin = () => {
-      const r = el(`<h3 class="pq"></h3>`), m = el(`<p></p>`);
-      const rep = el(`<button class="btn ghost">Repetir quiz</button>`), seg = el(`<button class="btn">Seguir</button>`);
-      r.textContent = `${ok} de ${tot}`; m.textContent = ok === tot ? Q.perfecto : Q.mejorable;
-      rep.onclick = () => { i = 0; ok = 0; render(); }; seg.onclick = next;
-      box.replaceChildren(r, m, rep, seg);
-      if (ok === tot) confetti(90);
-    };
-    render();
-    return s;
-  },
+  quiz: () => quizScene([...Array(C.quiz.preguntas.length).keys()], next, 'Seguir'),
   gallery() {
     const g = C.galeria;
     const s = el(`<section class="scene gallery"><h2></h2><div class="rail" tabindex="0"></div><p class="hint">desliza →</p><button class="btn ghost">Seguir</button></section>`);
@@ -195,17 +159,11 @@ const scenes = {
     const P = C.playlist;
     const s = el(`<section class="scene"><h2></h2><p class="sub"></p>
       <iframe class="embed" title="Playlist de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <div class="temas"></div>
       <a class="btn" target="_blank" rel="noopener">Abrir en Spotify</a>
       <button class="btn ghost">Seguir</button></section>`);
     $('h2', s).textContent = P.titulo; $('.sub', s).textContent = P.descripcion;
     $('iframe', s).src = `https://open.spotify.com/embed/playlist/${P.id}?utm_source=generator&theme=0`;
     $('a.btn', s).href = `https://open.spotify.com/playlist/${P.id}`;
-    P.canciones.forEach(c => {
-      const t = el(`<div class="tema"><b></b><small></small><p></p></div>`);
-      $('b', t).textContent = c.cancion; $('small', t).textContent = c.artista; $('p', t).textContent = c.frase;
-      $('.temas', s).append(t);
-    });
     $('button', s).onclick = next;
     return s;
   },
@@ -221,16 +179,107 @@ const scenes = {
     return s;
   },
   finale() {
-    const s = el(`<section class="scene"><h2>Tus cupones</h2><div class="cupones"></div><button class="btn ghost" id="buzon">Buzón de cartas</button></section>`);
+    const s = el(`<section class="scene"><h2>Tus cupones</h2><div class="cupones"></div>
+      <div class="acciones"><button class="btn ghost" id="buzon">Buzón de cartas</button>
+      <button class="btn ghost" id="repetir">Repetir quiz</button>
+      <button class="btn ghost" id="galeria">Galería</button></div>
+      <a class="btn" id="wa" target="_blank" rel="noopener"></a></section>`);
     C.cupones.forEach(c => {
       const b = el(`<button class="cupon"><b></b><small></small></button>`);
       $('b', b).textContent = c.titulo; $('small', b).textContent = c.descripcion;
       b.onclick = () => b.classList.toggle('canjeado');
       $('.cupones', s).append(b);
     });
-    $('#buzon', s).onclick = openBuzon; return s;
+    $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria;
+    $('#repetir', s).onclick = () => {
+      const n = C.quiz.preguntas.length;
+      stage.replaceChildren(quizScene(barajar(n, null), () => go(order.indexOf('finale')), 'Volver'));
+    };
+    const W = C.extras.whatsapp;
+    $('#wa', s).textContent = W.boton;
+    $('#wa', s).href = `https://wa.me/${(W.numero || '').replace(/\D/g, '')}?text=${encodeURIComponent(W.texto)}`;
+    return s;
   }
 };
+
+/* ---------- quiz reutilizable ---------- */
+const intentos = [];   // un intento = array de booleanos (acierto o no) por pregunta, en el orden original
+const barajar = (n, prev) => {
+  const a = [...Array(n).keys()];
+  do { for (let k = n - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } }
+  while (n > 1 && prev && a.join() === prev.join());
+  return a;
+};
+function quizScene(orden, salir, txtSalir) {
+  const Q = C.quiz, tot = Q.preguntas.length; let i = 0, res = Array(tot).fill(false);
+  const s = el(`<section class="scene"><h2></h2><div class="qbox"></div></section>`);
+  $('h2', s).textContent = Q.titulo;
+  const box = $('.qbox', s);
+  const render = () => {
+    const idx = orden[i], q = Q.preguntas[idx];
+    const cab = el(`<p class="hint"></p>`), tit = el(`<h3 class="pq"></h3>`), ops = el(`<div class="ops"></div>`);
+    const fb = el(`<p class="fb"></p>`), nota = el(`<p class="nota" hidden></p>`), nxt = el(`<button class="btn" hidden></button>`);
+    cab.textContent = `${i + 1} / ${tot}`; tit.textContent = q.pregunta;
+    nxt.textContent = i < tot - 1 ? 'Siguiente' : 'Ver resultado';
+    q.opciones.forEach((o, k) => {
+      const b = el(`<button class="op"></button>`); b.textContent = o;
+      b.onclick = () => {
+        const bien = q.correctas.includes(k); res[idx] = bien;
+        ops.querySelectorAll('.op').forEach(x => x.disabled = true);
+        b.classList.add(bien ? 'bien' : 'mal');
+        fb.textContent = bien ? (q.reaccion || '¡Correcto!') : Q.error;
+        if (bien && q.nota) { nota.textContent = q.nota; nota.hidden = false; }
+        nxt.hidden = false;
+      };
+      ops.append(b);
+    });
+    nxt.onclick = () => { i++; i < tot ? render() : fin(); };
+    box.replaceChildren(cab, tit, ops, fb, nota, nxt);
+  };
+  const fin = () => {
+    intentos.push(res.slice());
+    const ok = res.filter(Boolean).length;
+    const r = el(`<h3 class="pq"></h3>`), m = el(`<p></p>`), t = tablaIntentos();
+    const rep = el(`<button class="btn ghost">Repetir quiz</button>`), seg = el(`<button class="btn"></button>`);
+    r.textContent = `${ok} de ${tot}`; m.textContent = ok === tot ? Q.perfecto : Q.mejorable; seg.textContent = txtSalir;
+    rep.onclick = () => { orden = barajar(tot, orden); i = 0; res = Array(tot).fill(false); render(); };
+    seg.onclick = salir;
+    box.replaceChildren(r, m, t, rep, seg);
+    if (ok === tot) confetti(90);
+  };
+  render();
+  return s;
+}
+function tablaIntentos() {
+  const tot = C.quiz.preguntas.length;
+  const filas = C.quiz.preguntas.map((q, k) => `<tr><td>P${k + 1}</td>${
+    intentos.map(r => `<td class="${r[k] ? 'si' : 'no'}">${r[k] ? '✓' : '✗'}</td>`).join('')}</tr>`).join('');
+  return el(`<div class="tabla-wrap"><table class="tabla"><thead><tr><th></th>${
+    intentos.map((_, k) => `<th>#${k + 1}</th>`).join('')}</tr></thead><tbody>${filas}</tbody><tfoot><tr><th>Total</th>${
+    intentos.map(r => `<th>${r.filter(Boolean).length}/${tot}</th>`).join('')}</tr></tfoot></table></div>`);
+}
+
+/* ---------- galería completa ---------- */
+function openGaleria() {
+  const fotos = [
+    ...C.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion || f.frase })),
+    ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion }))
+  ];
+  const ver = f => {
+    const v = el(`<div class="grande"><div class="foto"></div><p class="fecha"></p><p class="desc"></p><button class="btn ghost">Volver</button></div>`);
+    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; $('.foto', v).append(i); }
+    $('.fecha', v).textContent = f.fecha ? fmtFecha(f.fecha) : ''; $('.desc', v).textContent = f.desc;
+    $('button', v).onclick = openGaleria; openModal(v);
+  };
+  const box = el(`<div style="display:grid;gap:1rem"><h2></h2><div class="grid"></div></div>`);
+  $('h2', box).textContent = C.extras.galeria.titulo;
+  fotos.forEach(f => {
+    const b = el(`<button class="mini"></button>`); b.setAttribute('aria-label', f.desc);
+    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; b.append(i); }
+    b.onclick = () => ver(f); $('.grid', box).append(b);
+  });
+  openModal(box);
+}
 
 function openBuzon() {
   const box = el(`<div style="display:grid;gap:1rem"><h2></h2><div class="lista"></div></div>`);
@@ -251,6 +300,6 @@ function openBuzon() {
 }
 
 /* ---------- arranque ---------- */
-Promise.all(['content', 'playlist'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
-  .then(([d, p]) => { C = d; C.playlist = p; go(0); })
+Promise.all(['content', 'playlist', 'extras'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
+  .then(([d, p, x]) => { C = d; C.playlist = p; C.extras = x; go(0); })
   .catch(() => stage.textContent = 'No se pudo cargar content.json (abre con un servidor local, no con doble clic).');
