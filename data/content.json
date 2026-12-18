@@ -19,7 +19,7 @@
   },
   "tarta": { "titulo": "Pide un deseo", "pista": "Sopla con el micrófono o toca las velas", "apagada": "¡Feliz cumpleaños!", "mensaje": "Ojalá todo lo que pidas se haga realidad..." },
   "nombre": "Ari",
-  "puerta": { "titulo": "Feliz cumpleaños,\n¿estás preparada?", "pista": "toca la pantalla" },
+  "puerta": { "titulo": "¡¡¡Feliz cumpleaños!!!,\n¿act?", "pista": "toca la pantalla" },
   "intro": "Mi querida {nombre}, hoy es un día muy especial porque celebramos tu vida.",
   "galeria": {
     "titulo": "Desde que nos conocemos",
