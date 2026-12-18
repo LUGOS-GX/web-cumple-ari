@@ -1,15 +1,15 @@
 {
   "encabezado": "CANJEO DE CUPÓN",
   "cupones": [
-    { "id": "helado", "titulo": "Un helado", "usos": 2 },
-    { "id": "ride", "titulo": "Un ride", "usos": 2, "nota": "*Ciertas condiciones aplican",
+    { "id": "helado", "titulo": "Un helado", "usos": 3 },
+    { "id": "ride", "titulo": "Un ride", "usos": 2, "nota": "*Ciertas condiciones aplican (tener gasolina y tener el carro disponible)(de ser urgente te puedo patrocinar un ride)",
       "campos": [ { "id": "desde", "etiqueta": "Desde (lugar de origen)" }, { "id": "hasta", "etiqueta": "Hasta (destino)" } ],
       "linea": "Desde {desde}, hasta {hasta}" },
     { "id": "cine", "titulo": "Cine", "usos": 1,
       "campos": [ { "id": "pelicula", "etiqueta": "Película" } ],
       "linea": "Película: {pelicula}" },
     { "id": "pase", "titulo": "Pase libre", "usos": 1,
-      "nota": "*Elección libre de cualquier cosa que quieras que haga, No aplica a cuestiones monetarias jajajaja",
+      "nota": "*Elección libre de cualquier cosa que quieras que haga, No aplica a cuestiones monetarias :P jjsdasjsk",
       "campos": [ { "id": "quehacer", "etiqueta": "¿Qué quieres que haga?" } ],
       "linea": "Quiero que: {quehacer}" },
     { "id": "cafe", "titulo": "Cupón Bebedera/Café", "usos": 1 },
