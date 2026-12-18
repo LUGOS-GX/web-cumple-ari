@@ -184,12 +184,7 @@ const scenes = {
       <button class="btn ghost" id="repetir">Repetir quiz</button>
       <button class="btn ghost" id="galeria">Galería</button></div>
       <a class="btn" id="wa" target="_blank" rel="noopener"></a></section>`);
-    C.cupones.forEach(c => {
-      const b = el(`<button class="cupon"><b></b><small></small></button>`);
-      $('b', b).textContent = c.titulo; $('small', b).textContent = c.descripcion;
-      b.onclick = () => b.classList.toggle('canjeado');
-      $('.cupones', s).append(b);
-    });
+    pintarCupones($('.cupones', s));
     $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria;
     $('#repetir', s).onclick = () => {
       const n = C.quiz.preguntas.length;
@@ -281,6 +276,53 @@ function openGaleria() {
   openModal(box);
 }
 
+/* ---------- cupones (se canjean por WhatsApp y se agotan) ---------- */
+const CLAVE_CUPONES = 'cupones-usados';
+let usados = {};   // { idCupon: veces que ya se usó }
+try { usados = JSON.parse(localStorage.getItem(CLAVE_CUPONES) || '{}'); } catch (e) {}
+try { if (location.hash === '#reset') { localStorage.removeItem(CLAVE_CUPONES); usados = {}; } } catch (e) {}
+const guardarUsados = () => { try { localStorage.setItem(CLAVE_CUPONES, JSON.stringify(usados)); } catch (e) {} };
+const restantes = c => Math.max(0, c.usos - (usados[c.id] || 0));
+
+function pintarCupones(cont) {
+  cont.replaceChildren();
+  C.cuponesCfg.cupones.forEach(c => {
+    const quedan = restantes(c);
+    const b = el(`<button class="cupon"><b></b><em></em><small></small></button>`);
+    $('b', b).textContent = c.titulo; $('em', b).textContent = c.nota || '';
+    $('small', b).textContent = quedan === 0 ? 'Ya usado' : quedan === 1 ? '1 uso disponible' : `${quedan} usos disponibles`;
+    if (!c.nota) $('em', b).remove();
+    if (quedan === 0) { b.classList.add('canjeado'); b.disabled = true; }
+    else b.onclick = () => abrirCanje(c, cont);
+    cont.append(b);
+  });
+}
+
+function abrirCanje(c, cont) {
+  const f = el(`<form class="form" novalidate><h2></h2><p class="nota-c"></p><div class="campos"></div>
+    <button class="btn" type="submit" disabled>Enviar por WhatsApp</button></form>`);
+  $('h2', f).textContent = c.titulo; $('.nota-c', f).textContent = c.nota || '';
+  const campos = [...(c.campos || []), { id: 'hora', etiqueta: 'Hora' }, { id: 'dia', etiqueta: 'Día' }];
+  const inputs = {};
+  campos.forEach(k => {
+    const l = el(`<label><span></span><input type="text" autocomplete="off"></label>`);
+    $('span', l).textContent = k.etiqueta; inputs[k.id] = $('input', l); $('.campos', f).append(l);
+  });
+  const btn = $('button', f), listo = () => campos.every(k => inputs[k.id].value.trim());
+  f.oninput = () => btn.disabled = !listo();
+  f.onsubmit = e => {
+    e.preventDefault(); if (!listo()) return;
+    const v = k => inputs[k].value.trim();
+    const extra = c.linea ? c.linea.replace(/\{(\w+)\}/g, (_, k) => v(k)) : '';
+    const texto = [`${C.cuponesCfg.encabezado} ${c.titulo}`, `HORA: ${v('hora')}`, `DÍA: ${v('dia')}`, extra].filter(Boolean).join('\n');
+    usados[c.id] = (usados[c.id] || 0) + 1; guardarUsados();
+    const url = `https://wa.me/${(C.extras.whatsapp.numero || '').replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`;
+    modal.hidden = true; pintarCupones(cont);
+    if (!window.open(url, '_blank', 'noopener')) location.href = url;
+  };
+  openModal(f);
+}
+
 function openBuzon() {
   const box = el(`<div style="display:grid;gap:1rem"><h2></h2><div class="lista"></div></div>`);
   $('h2', box).textContent = C.buzon.titulo;
@@ -300,6 +342,6 @@ function openBuzon() {
 }
 
 /* ---------- arranque ---------- */
-Promise.all(['content', 'playlist', 'extras'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
-  .then(([d, p, x]) => { C = d; C.playlist = p; C.extras = x; go(0); })
+Promise.all(['content', 'playlist', 'extras', 'cupones'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
+  .then(([d, p, x, q]) => { C = d; C.playlist = p; C.extras = x; C.cuponesCfg = q; go(0); })
   .catch(() => stage.textContent = 'No se pudo cargar content.json (abre con un servidor local, no con doble clic).');
