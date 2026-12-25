@@ -107,5 +107,11 @@ a.btn{text-decoration:none;display:inline-block}
 .form label{display:grid;gap:.3rem;font-size:.85rem;opacity:.9}
 .form input{font:1rem var(--sans);color:var(--hueso);background:var(--carbon);border:1px solid #fff3;border-radius:8px;padding:.75rem .8rem}
 .form .btn[disabled]{opacity:.45;cursor:not-allowed}
+.medidor{position:relative}
+.medidor::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--hueso)}
+.scene.gate{position:relative}
+.saltar{position:absolute;bottom:calc(1rem + env(safe-area-inset-bottom));right:1rem;background:none;border:0;color:var(--hueso);
+  opacity:.35;font:.75rem var(--sans);text-decoration:underline;cursor:pointer;padding:.6rem}
+.vence{font-size:.7rem;opacity:.45;max-width:none}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

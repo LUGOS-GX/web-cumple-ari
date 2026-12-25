@@ -68,7 +68,12 @@ const scenes = {
   gate() {
     const s = el(`<section class="scene gate" tabindex="0"><h1 style="white-space:pre-line"></h1><p class="hint"></p></section>`);
     $('h1', s).textContent = C.puerta.titulo; $('.hint', s).textContent = C.puerta.pista;
-    s.onclick = next; s.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && next();
+    s.onclick = next; s.onkeydown = e => e.target === s && (e.key === 'Enter' || e.key === ' ') && next();
+    if (yaCompletado()) {
+      const k = el(`<button class="saltar">saltar</button>`);
+      k.onclick = e => { e.stopPropagation(); go(order.indexOf('finale')); };
+      s.append(k);
+    }
     return s;
   },
   intro() {
@@ -114,20 +119,28 @@ const scenes = {
         ac.createMediaStreamSource(stream).connect(an);
         const buf = new Float32Array(an.fftSize), medidor = el(`<div class="medidor"><i></i></div>`);
         btn.replaceWith(medidor);
-        msg.textContent = 'Te escucho... sopla fuerte hacia el micrófono, o toca las velas';
-        let base = 0, frames = 0, fuerte = 0;
+        msg.textContent = 'Un momento, calibrando... no soples todavía';
+        const t0 = performance.now(); let base = null, previo = t0, acum = 0, avisado = false; const muestras = [];
         (function loop() {
           if (done) { ac.close(); return; }
+          const t = performance.now(), dt = Math.min(100, t - previo); previo = t;
           an.getFloatTimeDomainData(buf);
           let sum = 0; for (const v of buf) sum += v * v;
           const rms = Math.sqrt(sum / buf.length);
-          if (frames < 40) { base = Math.max(base, rms); frames++; }          // ~0,7 s midiendo el ruido de fondo
+          let umbral = 0.05;
+          if (base === null && t - t0 < 700) muestras.push(rms);
           else {
-            const umbral = Math.max(base * 3, base + 0.04, 0.05);
-            fuerte = rms > umbral ? fuerte + 1 : Math.max(0, fuerte - 1);
-            if (fuerte > 12) return apagar();
+            if (base === null) {                                    // ruido de fondo = mediana de lo medido
+              muestras.sort((x, y) => x - y); base = Math.min(muestras[muestras.length >> 1] || 0.005, 0.08);
+              msg.textContent = '¡Ahora sopla fuerte hacia el micrófono! (o toca las velas)';
+            }
+            umbral = Math.max(base * 2.5, base + 0.04);
+            if (rms > umbral) acum += dt;                            // tiempo acumulado soplando
+            else { acum = Math.max(0, acum - dt); base = base * 0.98 + rms * 0.02; }   // se adapta al ambiente
+            if (acum > 300) return apagar();
+            if (!avisado && t - t0 > 12000) { avisado = true; msg.textContent = '¿No pasa nada? Acércate al micrófono o toca las velas.'; }
           }
-          $('i', medidor).style.width = Math.min(100, rms * 400) + '%';
+          $('i', medidor).style.width = Math.min(100, rms / umbral * 50) + '%';   // la raya blanca (50%) es el umbral
           requestAnimationFrame(loop);
         })();
       } catch (e) {
@@ -180,11 +193,14 @@ const scenes = {
   },
   finale() {
     const s = el(`<section class="scene"><h2>Tus cupones</h2><div class="cupones"></div>
+      <p class="vence"></p>
       <div class="acciones"><button class="btn ghost" id="buzon">Buzón de cartas</button>
       <button class="btn ghost" id="repetir">Repetir quiz</button>
       <button class="btn ghost" id="galeria">Galería</button></div>
       <a class="btn" id="wa" target="_blank" rel="noopener"></a></section>`);
     pintarCupones($('.cupones', s));
+    $('.vence', s).textContent = C.cuponesCfg.vigencia || 'Válidos hasta el 20/03/27, después de esa fecha se vencen';
+    marcarCompletado();
     $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria;
     $('#repetir', s).onclick = () => {
       const n = C.quiz.preguntas.length;
@@ -276,6 +292,17 @@ function openGaleria() {
   openModal(box);
 }
 
+/* ---------- progreso: ¿ya completó el recorrido? ---------- */
+const CLAVE_FIN = 'viaje-completo';
+const yaCompletado = () => { try { return localStorage.getItem(CLAVE_FIN) === '1'; } catch (e) { return false; } };
+const marcarCompletado = () => { try { localStorage.setItem(CLAVE_FIN, '1'); } catch (e) {} };
+
+/* ---------- vencimiento: los cupones dejan de funcionar al terminar este día (AAAA-MM-DD) ---------- */
+const cuponesVencidos = () => {
+  const [y, m, d] = (C.cuponesCfg.vence || '2027-03-20').split('-').map(Number);
+  return Date.now() > new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
+};
+
 /* ---------- cupones (se canjean por WhatsApp y se agotan) ---------- */
 const CLAVE_CUPONES = 'cupones-usados';
 let usados = {};   // { idCupon: veces que ya se usó }
@@ -287,10 +314,10 @@ const restantes = c => Math.max(0, c.usos - (usados[c.id] || 0));
 function pintarCupones(cont) {
   cont.replaceChildren();
   C.cuponesCfg.cupones.forEach(c => {
-    const quedan = restantes(c);
+    const venc = cuponesVencidos(), quedan = venc ? 0 : restantes(c);
     const b = el(`<button class="cupon"><b></b><em></em><small></small></button>`);
     $('b', b).textContent = c.titulo; $('em', b).textContent = c.nota || '';
-    $('small', b).textContent = quedan === 0 ? 'Ya usado' : quedan === 1 ? '1 uso disponible' : `${quedan} usos disponibles`;
+    $('small', b).textContent = quedan === 0 ? (venc ? 'Vencido' : 'Ya usado') : quedan === 1 ? '1 uso disponible' : `${quedan} usos disponibles`;
     if (!c.nota) $('em', b).remove();
     if (quedan === 0) { b.classList.add('canjeado'); b.disabled = true; }
     else b.onclick = () => abrirCanje(c, cont);
@@ -311,7 +338,9 @@ function abrirCanje(c, cont) {
   const btn = $('button', f), listo = () => campos.every(k => inputs[k.id].value.trim());
   f.oninput = () => btn.disabled = !listo();
   f.onsubmit = e => {
-    e.preventDefault(); if (!listo()) return;
+    e.preventDefault();
+    if (cuponesVencidos()) { modal.hidden = true; pintarCupones(cont); return; }
+    if (!listo()) return;
     const v = k => inputs[k].value.trim();
     const extra = c.linea ? c.linea.replace(/\{(\w+)\}/g, (_, k) => v(k)) : '';
     const texto = [`${C.cuponesCfg.encabezado} ${c.titulo}`, `HORA: ${v('hora')}`, `DÍA: ${v('dia')}`, extra].filter(Boolean).join('\n');
