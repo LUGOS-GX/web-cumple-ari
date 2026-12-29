@@ -114,5 +114,12 @@ a.btn{text-decoration:none;display:inline-block}
   opacity:.35;font:.75rem var(--sans);text-decoration:underline;cursor:pointer;padding:.6rem}
 .vence{font-size:.7rem;opacity:.45;max-width:none}
 .aviso{font-size:.72rem;opacity:.5;max-width:none}
+.btn.tqm{background:#d9707c;color:#1a0a0c}
+.flor{position:fixed;z-index:9;pointer-events:none;display:flex;align-items:center;gap:.15rem;animation:flor 1.9s ease-out forwards}
+.flor b{display:block;width:38px;height:38px} .flor svg{display:block;width:100%;height:100%}
+.flor i{font:1.15rem var(--mano);color:#e58a95}
+@keyframes flor{0%{opacity:0;transform:translateY(10px) scale(.3) rotate(var(--g))}15%{opacity:1;transform:scale(1.1) rotate(var(--g))}100%{opacity:0;transform:translateY(-80px) scale(1) rotate(var(--g))}}
+.amo h2{font-size:clamp(3rem,14vw,5rem);color:var(--rojo);padding:1.5rem 0}
+a.btn[hidden]{display:none}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

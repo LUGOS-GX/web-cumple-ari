@@ -124,6 +124,30 @@
         "correctas": [
           3
         ]
+      },
+      {
+        "pregunta": "Crush de Ari",
+        "opciones": [
+          "The Weeknd",
+          "Loki",
+          "Lana del Rey",
+          "Ryan Gosling"
+        ],
+        "correctas": [
+          1
+        ]
+      },
+      {
+        "pregunta": "Tu mamá una vez dijo que Luis era:",
+        "opciones": [
+          "Cabezón",
+          "Simpático",
+          "Husband Material",
+          "Asqueroso"
+        ],
+        "correctas": [
+          1
+        ]
       }
     ]
   },

@@ -196,12 +196,13 @@ const scenes = {
       <p class="vence"></p>
       <div class="acciones"><button class="btn ghost" id="buzon">Buzón de cartas</button>
       <button class="btn ghost" id="repetir">Repetir quiz</button>
-      <button class="btn ghost" id="galeria">Galería</button></div>
+      <button class="btn ghost" id="galeria">Galería</button>
+      <button class="btn tqm" id="tqm">TQM</button></div>
       <a class="btn" id="wa" target="_blank" rel="noopener"></a></section>`);
     pintarCupones($('.cupones', s));
     $('.vence', s).textContent = C.cuponesCfg.vigencia || 'Válidos hasta el 20/03/27, después de esa fecha se vencen';
     marcarCompletado();
-    $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria;
+    $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria; $('#tqm', s).onclick = tqm;
     $('#repetir', s).onclick = () => {
       stage.replaceChildren(quizScene(elegir(C.quiz.preguntas.length), () => go(order.indexOf('finale')), 'Volver'));
     };
@@ -351,6 +352,47 @@ function abrirCanje(c, cont) {
     if (!window.open(url, '_blank', 'noopener')) location.href = url;
   };
   openModal(f);
+}
+
+/* ---------- TQM: cada toque suelta una rosa ---------- */
+const ROJOS = ['#d90429', '#b5122b', '#e5384f', '#8d0222', '#ff5a6e', '#c1121f'];
+const CLAVE_TQM = 'tqm-total';
+let tqmTotal = 0; try { tqmTotal = +localStorage.getItem(CLAVE_TQM) || 0; } catch (e) {}
+const tqmTiempos = [];   // momentos de los toques de los últimos 2 minutos
+const tono = (h, p) => {
+  const n = parseInt(h.slice(1), 16), t = p < 0 ? 0 : 255, q = Math.abs(p), c = sh => Math.round((n >> sh & 255) * (1 - q) + t * q);
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
+};
+function rosa(h) {
+  const osc = tono(h, -.45), med = tono(h, -.2), cla = tono(h, .22); let pet = '';
+  [[5, 11, 8.2, med, 0], [5, 7, 6, h, 36], [4, 3.6, 4, cla, 10]].forEach(([n, rad, r, fill, off]) => {
+    for (let k = 0; k < n; k++) {
+      const a = (off + k * 360 / n - 90) * Math.PI / 180;
+      pet += `<circle cx="${(20 + rad * Math.cos(a)).toFixed(1)}" cy="${(20 + rad * Math.sin(a)).toFixed(1)}" r="${r}" fill="${fill}" stroke="${osc}" stroke-width=".9"/>`;
+    }
+  });
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${osc}"/>${pet}<path d="M20 20.2c.9-1.1 2.6-.5 2.4.9-.3 1.7-2.9 2-4 .5-1.4-2 0-4.7 2.5-5" fill="none" stroke="${osc}" stroke-width="1" stroke-linecap="round"/></svg>`;
+}
+function tqm() {
+  tqmTotal++; try { localStorage.setItem(CLAVE_TQM, tqmTotal); } catch (e) {}
+  const ahora = Date.now(); tqmTiempos.push(ahora);
+  while (tqmTiempos[0] < ahora - 120000) tqmTiempos.shift();
+  const f = el(`<span class="flor"><b></b><i>tqm</i></span>`);
+  $('b', f).innerHTML = rosa(ROJOS[Math.random() * ROJOS.length | 0]);
+  f.style.left = (6 + Math.random() * 74) + 'vw'; f.style.top = (12 + Math.random() * 68) + 'vh';
+  f.style.setProperty('--g', ((Math.random() - .5) * 50) + 'deg');
+  document.body.append(f); setTimeout(() => f.remove(), 2000);
+  const flores = document.querySelectorAll('.flor'); for (let k = 0; k < flores.length - 60; k++) flores[k].remove();   // tope de rosas a la vez
+  if (tqmTotal === 10001) {                                   // más de 10.000 toques en total
+    openModal(el(`<div class="amo"><h2>Te amo</h2></div>`));
+  } else if (tqmTiempos.length > 200) {                       // más de 200 toques en 2 minutos
+    tqmTiempos.length = 0;
+    const num = (C.extras.whatsapp.numero || '').replace(/\D/g, '');
+    const v = el(`<div style="display:grid;gap:1rem"><h2>¿Estás bien?</h2><a class="btn" hidden>Llamar a Luis</a><button class="btn ghost">Sí, estoy bien</button></div>`);
+    if (num) { $('a', v).href = 'tel:+' + num; $('a', v).hidden = false; }
+    $('button', v).onclick = () => modal.hidden = true;
+    openModal(v);
+  }
 }
 
 function openBuzon() {
