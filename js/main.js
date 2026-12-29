@@ -152,7 +152,7 @@ const scenes = {
     };
     return s;
   },
-  quiz: () => quizScene([...Array(C.quiz.preguntas.length).keys()], next, 'Seguir'),
+  quiz: () => quizScene(elegir(C.quiz.preguntas.length, []), next, 'Seguir'),
   gallery() {
     const g = C.galeria;
     const s = el(`<section class="scene gallery"><h2></h2><div class="rail" tabindex="0"></div><p class="hint">desliza →</p><button class="btn ghost">Seguir</button></section>`);
@@ -203,8 +203,7 @@ const scenes = {
     marcarCompletado();
     $('#buzon', s).onclick = openBuzon; $('#galeria', s).onclick = openGaleria;
     $('#repetir', s).onclick = () => {
-      const n = C.quiz.preguntas.length;
-      stage.replaceChildren(quizScene(barajar(n, null), () => go(order.indexOf('finale')), 'Volver'));
+      stage.replaceChildren(quizScene(elegir(C.quiz.preguntas.length), () => go(order.indexOf('finale')), 'Volver'));
     };
     const W = C.extras.whatsapp;
     $('#wa', s).textContent = W.boton;
@@ -214,20 +213,23 @@ const scenes = {
 };
 
 /* ---------- quiz reutilizable ---------- */
-const intentos = [];   // un intento = array de booleanos (acierto o no) por pregunta, en el orden original
-const barajar = (n, prev) => {
-  const a = [...Array(n).keys()];
-  do { for (let k = n - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } }
-  while (n > 1 && prev && a.join() === prev.join());
-  return a;
+const intentos = [];   // un intento = array de booleanos (acierto o no), en el orden en que salieron las preguntas
+let ultimas = [];      // índices de las preguntas del intento anterior
+const mezclar = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } return a; };
+// elige `cantidad` preguntas al azar del banco, dando prioridad a las que no salieron en el intento anterior
+const elegir = (total, prev = ultimas) => {
+  const idx = mezclar([...Array(total).keys()]);
+  const nuevas = idx.filter(k => !prev.includes(k)), vistas = idx.filter(k => prev.includes(k));
+  return mezclar([...nuevas, ...vistas].slice(0, Math.min(C.quiz.cantidad || 5, total)));
 };
 function quizScene(orden, salir, txtSalir) {
-  const Q = C.quiz, tot = Q.preguntas.length; let i = 0, res = Array(tot).fill(false);
+  const Q = C.quiz, tot = orden.length; let i = 0, res = Array(tot).fill(false);
+  ultimas = orden;
   const s = el(`<section class="scene"><h2></h2><div class="qbox"></div></section>`);
   $('h2', s).textContent = Q.titulo;
   const box = $('.qbox', s);
   const render = () => {
-    const idx = orden[i], q = Q.preguntas[idx];
+    const q = Q.preguntas[orden[i]];
     const cab = el(`<p class="hint"></p>`), tit = el(`<h3 class="pq"></h3>`), ops = el(`<div class="ops"></div>`);
     const fb = el(`<p class="fb"></p>`), nota = el(`<p class="nota" hidden></p>`), nxt = el(`<button class="btn" hidden></button>`);
     cab.textContent = `${i + 1} / ${tot}`; tit.textContent = q.pregunta;
@@ -235,11 +237,12 @@ function quizScene(orden, salir, txtSalir) {
     q.opciones.forEach((o, k) => {
       const b = el(`<button class="op"></button>`); b.textContent = o;
       b.onclick = () => {
-        const bien = q.correctas.includes(k); res[idx] = bien;
+        const bien = q.correctas.includes(k); res[i] = bien;
         ops.querySelectorAll('.op').forEach(x => x.disabled = true);
         b.classList.add(bien ? 'bien' : 'mal');
         fb.textContent = bien ? (q.reaccion || '¡Correcto!') : Q.error;
-        if (bien && q.nota) { nota.textContent = q.nota; nota.hidden = false; }
+        const com = bien ? q.nota : q.comentarios && q.comentarios[k];   // comentario especial al acertar o al elegir cierta opción
+        if (com) { nota.textContent = com; nota.hidden = false; }
         nxt.hidden = false;
       };
       ops.append(b);
@@ -250,24 +253,22 @@ function quizScene(orden, salir, txtSalir) {
   const fin = () => {
     intentos.push(res.slice());
     const ok = res.filter(Boolean).length;
-    const r = el(`<h3 class="pq"></h3>`), m = el(`<p></p>`), t = tablaIntentos();
+    const r = el(`<h3 class="pq"></h3>`), m = el(`<p></p>`), t = tablaIntentos(), av = el(`<p class="aviso"></p>`);
     const rep = el(`<button class="btn ghost">Repetir quiz</button>`), seg = el(`<button class="btn"></button>`);
     r.textContent = `${ok} de ${tot}`; m.textContent = ok === tot ? Q.perfecto : Q.mejorable; seg.textContent = txtSalir;
-    rep.onclick = () => { orden = barajar(tot, orden); i = 0; res = Array(tot).fill(false); render(); };
+    av.textContent = Q.aviso || '*Las preguntas varían cada vez que repites el quiz.';
+    rep.onclick = () => { orden = elegir(Q.preguntas.length, orden); ultimas = orden; i = 0; res = Array(tot).fill(false); render(); };
     seg.onclick = salir;
-    box.replaceChildren(r, m, t, rep, seg);
+    box.replaceChildren(r, m, t, rep, seg, av);
     if (ok === tot) confetti(90);
   };
   render();
   return s;
 }
 function tablaIntentos() {
-  const tot = C.quiz.preguntas.length;
-  const filas = C.quiz.preguntas.map((q, k) => `<tr><td>P${k + 1}</td>${
-    intentos.map(r => `<td class="${r[k] ? 'si' : 'no'}">${r[k] ? '✓' : '✗'}</td>`).join('')}</tr>`).join('');
-  return el(`<div class="tabla-wrap"><table class="tabla"><thead><tr><th></th>${
-    intentos.map((_, k) => `<th>#${k + 1}</th>`).join('')}</tr></thead><tbody>${filas}</tbody><tfoot><tr><th>Total</th>${
-    intentos.map(r => `<th>${r.filter(Boolean).length}/${tot}</th>`).join('')}</tr></tfoot></table></div>`);
+  const filas = intentos.map((r, k) => `<tr><td>#${k + 1}</td><td>${r.filter(Boolean).length}/${r.length}</td><td>${
+    r.map(x => `<span class="${x ? 'si' : 'no'}">${x ? '✓' : '✗'}</span>`).join(' ')}</td></tr>`).join('');
+  return el(`<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Intento</th><th>Aciertos</th><th>Detalle</th></tr></thead><tbody>${filas}</tbody></table></div>`);
 }
 
 /* ---------- galería completa ---------- */

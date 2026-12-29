@@ -4,17 +4,127 @@
     "error": "¡Acuérdate bien!!!",
     "perfecto": "ESOOOOO CRACK ÍDOLA MÁSTER",
     "mejorable": "Mucho tiktok frie el cerebro...",
+    "cantidad": 5,
+    "aviso": "*Las preguntas varían cada vez que repites el quiz.",
     "preguntas": [
-      { "pregunta": "¿Qué es más probable que ocurra en una salida al cine?",
-        "opciones": ["Que se vaya la luz", "Que no haya funciones", "Que paren la película a la mitad porque se pusieron a pelear unas viejas", "Que se vaya la luz de nuevo"], "correctas": [2] },
-      { "pregunta": "Mejor forma de terminar una rumba",
-        "opciones": ["Teniendo que ser cargada por Luisito", "Chocando contra una puerta de cristal con blindaje nivel 3 pro max turbo", "Con un cafecito invitado por el DJ", "Todas las anteriores"], "correctas": [3] },
-      { "pregunta": "Veces que Luisao se ha arrechado por tener que darte la cola o buscarte",
-        "opciones": ["Nunca", "Jamás", "MMM ninguna", "(?)"], "correctas": [0, 1, 2, 3], "reaccion": "Todas son correctas, claro." },
-      { "pregunta": "¿En qué año nos conocimos?",
-        "opciones": ["2025", "2024", "2026", "Aún no nos conocemos..."], "correctas": [0], "nota": "18/01/2025" },
-      { "pregunta": "¿Con cuántos tragos se rasca Ari?",
-        "opciones": ["Más de 6", "2", "Apenas ve la botella", "Zzz"], "correctas": [3], "reaccion": "Esta era irónica." }
+      {
+        "pregunta": "¿Qué es más probable que ocurra en una salida al cine?",
+        "opciones": [
+          "Que paren la película a la mitad porque se pusieron a pelear unas viejas",
+          "Que veamos a tu ex",
+          "Encontrarnos a Malesani",
+          "Todas csm"
+        ],
+        "correctas": [
+          3
+        ]
+      },
+      {
+        "pregunta": "Formas de terminar una rumba",
+        "opciones": [
+          "Teniendo que ser cargada por Luisito",
+          "Chocando contra una puerta de cristal con blindaje nivel 3 pro max turbo",
+          "Con un cafecito invitado por el DJ",
+          "Todas las anteriores"
+        ],
+        "correctas": [
+          3
+        ]
+      },
+      {
+        "pregunta": "Veces que Luisao se ha arrechado por tener que darte la cola o buscarte",
+        "opciones": [
+          "Nunca",
+          "Jamás",
+          "MMM ninguna",
+          "(?)"
+        ],
+        "correctas": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "reaccion": "Todas son correctas, claro."
+      },
+      {
+        "pregunta": "¿En qué año nos conocimos?",
+        "opciones": [
+          "2025",
+          "2024",
+          "2026",
+          "Aún no nos conocemos..."
+        ],
+        "correctas": [
+          0
+        ],
+        "nota": "18/01/2025"
+      },
+      {
+        "pregunta": "¿Con cuántos tragos se rasca Ari?",
+        "opciones": [
+          "Más de 6",
+          "2",
+          "Apenas ve la botella",
+          "Zzz"
+        ],
+        "correctas": [
+          3
+        ],
+        "reaccion": "Esta era irónica."
+      },
+      {
+        "pregunta": "¿Dónde hemos comido más helado?",
+        "opciones": [
+          "Burger Shack",
+          "Paseo Colón",
+          "Mcdonald's",
+          "Río"
+        ],
+        "correctas": [
+          2
+        ]
+      },
+      {
+        "pregunta": "Especialidad gastronómica de Ari",
+        "opciones": [
+          "Happy Brownie",
+          "Cupcake",
+          "Perico",
+          "Pollo guisao"
+        ],
+        "correctas": [
+          1
+        ],
+        "nota": "*Los mejores cupcake que se han producido en el país fr"
+      },
+      {
+        "pregunta": "¿Cuál es la chuche que más veces te ha regalado Luisillo?",
+        "opciones": [
+          "Oreo",
+          "Cocosette",
+          "KitKat",
+          "Ninguno el csm pichirre ese"
+        ],
+        "correctas": [
+          0
+        ],
+        "comentarios": {
+          "3": "*DE VERDAD PIENSAS ESO??????"
+        }
+      },
+      {
+        "pregunta": "¿Cuántas salidas llevamos donde ha habido café?",
+        "opciones": [
+          "Una sola",
+          "-5",
+          "0",
+          "+6"
+        ],
+        "correctas": [
+          3
+        ]
+      }
     ]
   },
   "tarta": { "titulo": "Pide un deseo", "pista": "Sopla con el micrófono o toca las velas", "apagada": "¡Feliz cumpleaños!", "mensaje": "Ojalá todo lo que pidas se haga realidad..." },

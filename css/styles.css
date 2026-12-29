@@ -113,5 +113,6 @@ a.btn{text-decoration:none;display:inline-block}
 .saltar{position:absolute;bottom:calc(1rem + env(safe-area-inset-bottom));right:1rem;background:none;border:0;color:var(--hueso);
   opacity:.35;font:.75rem var(--sans);text-decoration:underline;cursor:pointer;padding:.6rem}
 .vence{font-size:.7rem;opacity:.45;max-width:none}
+.aviso{font-size:.72rem;opacity:.5;max-width:none}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
