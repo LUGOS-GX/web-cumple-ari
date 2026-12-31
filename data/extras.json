@@ -8,34 +8,34 @@
     "titulo": "Galería",
     "fotos": [
       {
-        "foto": "",
-        "fecha": "2025-02-10",
-        "descripcion": "Descripción de la foto extra 1"
+        "foto": "assets/img/foto-5.webp",
+        "fecha": "2026-09-20",
+        "descripcion": "Zzzz (Tú después de medio trago)",
+        "pos": "50% 40%"
       },
       {
-        "foto": "",
-        "fecha": "2025-05-21",
-        "descripcion": "Descripción de la foto extra 2"
+        "foto": "assets/img/foto-7.webp",
+        "fecha": "2026-12-25",
+        "descripcion": "Comiendo Morrocoy",
+        "pos": "50% 48%"
       },
       {
-        "foto": "",
-        "fecha": "2025-09-14",
-        "descripcion": "Descripción de la foto extra 3"
+        "foto": "assets/img/foto-8.webp",
+        "fecha": "2026-09-27",
+        "descripcion": "Unos perros clásicos",
+        "pos": "50% 60%"
       },
       {
-        "foto": "",
-        "fecha": "2026-01-30",
-        "descripcion": "Descripción de la foto extra 4"
+        "foto": "assets/img/foto-9.webp",
+        "fecha": "2026-05-24",
+        "descripcion": "Simpáticos",
+        "pos": "40% 50%"
       },
       {
-        "foto": "",
-        "fecha": "2026-06-08",
-        "descripcion": "Descripción de la foto extra 5"
-      },
-      {
-        "foto": "",
-        "fecha": "2026-10-03",
-        "descripcion": "Descripción de la foto extra 6"
+        "foto": "assets/img/foto-10.webp",
+        "fecha": "2026-12-05",
+        "descripcion": "¿Un guasón?",
+        "pos": "50% 50%"
       }
     ]
   }

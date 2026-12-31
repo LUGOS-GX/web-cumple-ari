@@ -28,7 +28,7 @@ p{line-height:1.6;max-width:34ch}
 @keyframes blink{50%{opacity:0}}
 
 .gallery{max-width:100%;padding-inline:0}
-.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:1.5rem 12vw 2rem;scrollbar-width:none}
+.rail{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:1.5rem 0 2rem;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .polaroid{flex:0 0 76vw;max-width:300px;scroll-snap-align:center;background:var(--hueso);color:#1a1a1a;padding:.8rem .8rem 1.1rem;
   box-shadow:0 14px 30px #000a;transform:rotate(var(--r,-2deg))}
@@ -125,5 +125,8 @@ a.btn[hidden]{display:none}
 .grande .foto{aspect-ratio:auto;background:none}
 .grande .foto:empty{aspect-ratio:1;background:linear-gradient(135deg,var(--vino),var(--negro))}
 .grande .foto img{height:auto;max-height:62vh}
+#stage{grid-template-columns:minmax(0,1fr)}
+.scene{min-width:0}
+.rail::before,.rail::after{content:'';flex:0 0 calc((100vw - min(76vw,300px)) / 2 - 1.2rem)}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

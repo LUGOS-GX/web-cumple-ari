@@ -276,7 +276,7 @@ function tablaIntentos() {
 function openGaleria() {
   const fotos = [
     ...C.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion || f.frase, pos: f.pos })),
-    ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion }))
+    ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion, pos: f.pos }))
   ];
   const ver = f => {
     const v = el(`<div class="grande"><div class="foto"></div><p class="fecha"></p><p class="desc"></p><button class="btn ghost">Volver</button></div>`);
