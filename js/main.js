@@ -37,6 +37,9 @@ const stub = (titulo, msg) => () => {
   $('h2', s).textContent = titulo; $('p', s).textContent = msg; $('button', s).onclick = next; return s;
 };
 
+/* ---------- foto que reintenta una vez si la red falla ---------- */
+const reintentar = (img, src) => { img.onerror = () => { if (!img.dataset.r) { img.dataset.r = '1'; img.src = src + '?r=' + Date.now(); } }; };
+
 /* ---------- confeti (canvas propio, sin librerías) ---------- */
 function confetti(n = 170) {
   const cv = document.createElement('canvas');
@@ -160,7 +163,7 @@ const scenes = {
     const rail = $('.rail', s);
     g.fotos.forEach(f => {
       const p = el(`<figure class="polaroid"><div class="photo"></div><p class="fecha"></p><p class="frase"></p></figure>`);
-      if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.frase; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; $('.photo', p).append(i); }
+      if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.frase; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; $('.photo', p).append(i); }
       $('.fecha', p).textContent = fmtFecha(f.fecha); $('.frase', p).textContent = f.frase;
       rail.append(p);
     });
@@ -280,7 +283,7 @@ function openGaleria() {
   ];
   const ver = f => {
     const v = el(`<div class="grande"><div class="foto"></div><p class="fecha"></p><p class="desc"></p><button class="btn ghost">Volver</button></div>`);
-    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; $('.foto', v).append(i); }
+    if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.desc; $('.foto', v).append(i); }
     $('.fecha', v).textContent = f.fecha ? fmtFecha(f.fecha) : ''; $('.desc', v).textContent = f.desc;
     $('button', v).onclick = openGaleria; openModal(v);
   };
@@ -288,7 +291,7 @@ function openGaleria() {
   $('h2', box).textContent = C.extras.galeria.titulo;
   fotos.forEach(f => {
     const b = el(`<button class="mini"></button>`); b.setAttribute('aria-label', f.desc);
-    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; b.append(i); }
+    if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; b.append(i); }
     b.onclick = () => ver(f); $('.grid', box).append(b);
   });
   openModal(box);
@@ -414,6 +417,16 @@ function openBuzon() {
 }
 
 /* ---------- arranque ---------- */
-Promise.all(['content', 'playlist', 'extras', 'cupones'].map(f => fetch(`data/${f}.json`).then(r => r.json())))
+const cargar = async (f, intentos = 3) => {       // reintenta si la red falla un momento y evita datos viejos en caché
+  for (let k = 1; ; k++) {
+    try { const r = await fetch(`data/${f}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    catch (e) { if (k >= intentos) throw e; await new Promise(ok => setTimeout(ok, 700 * k)); }
+  }
+};
+Promise.all(['content', 'playlist', 'extras', 'cupones'].map(f => cargar(f)))
   .then(([d, p, x, q]) => { C = d; C.playlist = p; C.extras = x; C.cuponesCfg = q; go(0); })
-  .catch(() => stage.textContent = 'No se pudo cargar content.json (abre con un servidor local, no con doble clic).');
+  .catch(() => {
+    const e = el(`<section class="scene"><p></p><button class="btn">Reintentar</button></section>`);
+    $('p', e).textContent = location.protocol === 'file:' ? 'Abre la web con un servidor local, no con doble clic.' : 'No se pudo cargar la página. Revisa tu conexión.';
+    $('button', e).onclick = () => location.reload(); stage.replaceChildren(e);
+  });

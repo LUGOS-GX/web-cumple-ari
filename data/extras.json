@@ -36,6 +36,36 @@
         "fecha": "2026-12-05",
         "descripcion": "¿Un guasón?",
         "pos": "50% 50%"
+      },
+      {
+        "foto": "assets/img/foto-11.webp",
+        "fecha": "2026-12-11",
+        "descripcion": "Cayéndote a algún embuste de seguro",
+        "pos": "50% 35%"
+      },
+      {
+        "foto": "assets/img/foto-12.webp",
+        "fecha": "2026-12-06",
+        "descripcion": "Concentración (y frío) total",
+        "pos": "50% 45%"
+      },
+      {
+        "foto": "assets/img/foto-13.webp",
+        "fecha": "2025-08-23",
+        "descripcion": "#Terraza (Chamo que ladilla cuando pasas las fotos con algún sticker csm)",
+        "pos": "45% 50%"
+      },
+      {
+        "foto": "assets/img/foto-14.webp",
+        "fecha": "2025-01-23",
+        "descripcion": "Fun fact: Por esta foto nos ganamos un peo RP y yo jajajaja",
+        "pos": "50% 0%"
+      },
+      {
+        "foto": "assets/img/foto-15.webp",
+        "fecha": "2026-12-15",
+        "descripcion": "Tú juzgándome por algo de seguro",
+        "pos": "85% 50%"
       }
     ]
   }

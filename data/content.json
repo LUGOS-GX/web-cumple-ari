@@ -200,6 +200,7 @@
     "cartas": [
       { "titulo": "Ábrela cuando necesites un abrazo", "texto": "Texto pendiente." },
       { "titulo": "Ábrela cuando necesites una sonrisa", "texto": "Texto pendiente." },
+      { "titulo": "Léela cuando necesites ánimos", "texto": "Mi querida Ari, sé que ahora mismo quizá todo pesa más de la cuenta y es fácil que la cabeza te haga dudar de tu valor o de lo que has logrado hasta ahora. Por ello quiero prestarte un momento mi mirada sobre ti: Sigo viendo tu esfuerzo, nobleza y las veces que ya saliste adelante incluso cuando no tenías ganas.\n\nLa tristeza no borra lo que eres; solo nubla el paisaje por un rato. No te exijas entenderlo todo hoy, ve paso a paso, con amabilidad hacia ti. Te recuerdo que siempre has sido fuerte con todo.\n\nTe quiero, con cariño,\nLuis G." },
       { "titulo": "Ábrela cuando cumplas 21", "texto": "Texto pendiente.", "desbloqueo": "2028-01-01" }
     ]
   }
