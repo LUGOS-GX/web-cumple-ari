@@ -121,5 +121,9 @@ a.btn{text-decoration:none;display:inline-block}
 @keyframes flor{0%{opacity:0;transform:translateY(10px) scale(.3) rotate(var(--g))}15%{opacity:1;transform:scale(1.1) rotate(var(--g))}100%{opacity:0;transform:translateY(-80px) scale(1) rotate(var(--g))}}
 .amo h2{font-size:clamp(3rem,14vw,5rem);color:var(--rojo);padding:1.5rem 0}
 a.btn[hidden]{display:none}
+.modal.fijo .modal-x{display:none}
+.grande .foto{aspect-ratio:auto;background:none}
+.grande .foto:empty{aspect-ratio:1;background:linear-gradient(135deg,var(--vino),var(--negro))}
+.grande .foto img{height:auto;max-height:62vh}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

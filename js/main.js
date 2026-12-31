@@ -29,9 +29,9 @@ function typewriter(target, text, speed, done) {
     if (k >= text.length) { clearInterval(t); target.classList.remove('cursor'); done && done(); }
   }, speed);
 }
-function openModal(node) { mBody.replaceChildren(node); modal.hidden = false; }
-$('#modal-close').onclick = () => modal.hidden = true;
-modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+function openModal(node, fijo = false) { mBody.replaceChildren(node); modal.classList.toggle('fijo', fijo); modal.hidden = false; }   // fijo: solo se cierra con sus propios botones
+$('#modal-close').onclick = () => { if (!modal.classList.contains('fijo')) modal.hidden = true; };
+modal.onclick = e => { if (e.target === modal && !modal.classList.contains('fijo')) modal.hidden = true; };
 const stub = (titulo, msg) => () => {
   const s = el(`<section class="scene"><h2></h2><p class="stub"></p><button class="btn">Continuar</button></section>`);
   $('h2', s).textContent = titulo; $('p', s).textContent = msg; $('button', s).onclick = next; return s;
@@ -160,7 +160,7 @@ const scenes = {
     const rail = $('.rail', s);
     g.fotos.forEach(f => {
       const p = el(`<figure class="polaroid"><div class="photo"></div><p class="fecha"></p><p class="frase"></p></figure>`);
-      if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.frase; i.loading = 'lazy'; $('.photo', p).append(i); }
+      if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.frase; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; $('.photo', p).append(i); }
       $('.fecha', p).textContent = fmtFecha(f.fecha); $('.frase', p).textContent = f.frase;
       rail.append(p);
     });
@@ -275,7 +275,7 @@ function tablaIntentos() {
 /* ---------- galería completa ---------- */
 function openGaleria() {
   const fotos = [
-    ...C.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion || f.frase })),
+    ...C.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion || f.frase, pos: f.pos })),
     ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion }))
   ];
   const ver = f => {
@@ -288,7 +288,7 @@ function openGaleria() {
   $('h2', box).textContent = C.extras.galeria.titulo;
   fotos.forEach(f => {
     const b = el(`<button class="mini"></button>`); b.setAttribute('aria-label', f.desc);
-    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; b.append(i); }
+    if (f.foto) { const i = new Image(); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; b.append(i); }
     b.onclick = () => ver(f); $('.grid', box).append(b);
   });
   openModal(box);
@@ -390,8 +390,8 @@ function tqm() {
     const num = (C.extras.whatsapp.numero || '').replace(/\D/g, '');
     const v = el(`<div style="display:grid;gap:1rem"><h2>¿Estás bien?</h2><a class="btn" hidden>Llamar a Luis</a><button class="btn ghost">Sí, estoy bien</button></div>`);
     if (num) { $('a', v).href = 'tel:+' + num; $('a', v).hidden = false; }
-    $('button', v).onclick = () => modal.hidden = true;
-    openModal(v);
+    $('button', v).onclick = $('a', v).onclick = () => { modal.hidden = true; };
+    openModal(v, true);
   }
 }
 

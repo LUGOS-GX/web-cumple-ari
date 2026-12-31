@@ -148,6 +148,30 @@
         "correctas": [
           1
         ]
+      },
+      {
+        "pregunta": "¿Cuál ha sido el lugar más frecuentado hasta ahora?",
+        "opciones": [
+          "El Toque",
+          "The Moho's House (Jossi)",
+          "El samán",
+          "Playa Mansa"
+        ],
+        "correctas": [
+          1
+        ]
+      },
+      {
+        "pregunta": "¿A qué le tiene más miedo Ari?",
+        "opciones": [
+          "Cucarachas",
+          "A la incertidumbre que genera el inevitable paso del tiempo",
+          "A nada",
+          "Mariposas"
+        ],
+        "correctas": [
+          0
+        ]
       }
     ]
   },
@@ -158,9 +182,11 @@
   "galeria": {
     "titulo": "Desde que nos conocemos",
     "fotos": [
-      { "foto": "", "fecha": "2024-03-15", "frase": "El día que nos pasó X cosa" },
-      { "foto": "", "fecha": "2024-08-02", "frase": "Aquella vez que fuimos a X sitio" },
-      { "foto": "", "fecha": "2026-11-20", "frase": "Nuestra foto más reciente" }
+      { "foto": "assets/img/foto-1.webp", "fecha": "2025-01-18", "frase": "The night we met", "pos": "50% 65%" },
+      { "foto": "assets/img/foto-6.webp", "fecha": "2026-05-23", "frase": "Master Chef in the \"happy\" making", "pos": "50% 55%" },
+      { "foto": "assets/img/foto-2.webp", "fecha": "2026-09-20", "frase": "Primera rumba juntos sin el grupo (Kamelot) (Cara clásica de sueño del chamo)", "pos": "50% 25%" },
+      { "foto": "assets/img/foto-3.webp", "fecha": "2026-10-30", "frase": "Nightwing culón", "pos": "50% 68%" },
+      { "foto": "assets/img/foto-4.webp", "fecha": "2026-12-26", "frase": "Goofy ass nigg & shawty", "pos": "50% 85%" }
     ],
     "final": "...y las que faltan por tomar"
   },
