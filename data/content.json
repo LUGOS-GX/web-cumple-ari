@@ -172,6 +172,23 @@
         "correctas": [
           0
         ]
+      },
+      {
+        "pregunta": "¿Quién maneja mejor?",
+        "opciones": [
+          "Jossan",
+          "Raúl",
+          "Luis",
+          "Carlos"
+        ],
+        "correctas": [
+          2
+        ],
+        "comentarios": {
+          "0": "*No llevan vida Zzzz",
+          "1": "*No llevan vida Zzzz",
+          "3": "*No llevan vida Zzzz"
+        }
       }
     ]
   },
@@ -180,7 +197,7 @@
   "puerta": { "titulo": "¡¡¡Feliz cumpleaños!!!,\n¿act?", "pista": "toca la pantalla" },
   "intro": "Mi querida {nombre}, hoy es un día muy especial porque celebramos tu vida.",
   "galeria": {
-    "titulo": "Desde que nos conocemos",
+    "titulo": "Recuerdos...",
     "fotos": [
       { "foto": "assets/img/foto-1.webp", "fecha": "2025-01-18", "frase": "The night we met", "pos": "50% 65%" },
       { "foto": "assets/img/foto-6.webp", "fecha": "2026-05-23", "frase": "Master Chef in the \"happy\" making", "pos": "50% 55%" },
@@ -198,7 +215,7 @@
   "buzon": {
     "titulo": "Buzón de cartas",
     "cartas": [
-      { "titulo": "Ábrela cuando necesites un abrazo", "texto": "Texto pendiente." },
+      { "titulo": "Léela cuando la mente no te deje tranquila", "texto": "No traigo palabras grandes ni promesas de intemperie despejada. Solo un margen donde puedas dejar caer el nombre de lo que te duele. Si hoy la voz no alcanza, quédate en la sílaba mínima, que yo sostengo el resto de la frase.\n\nA veces el cuerpo llega tarde a la propia vida y todo parece escrito en un idioma que no pediste aprender. No tienes que descifrar el mapa esta noche. Mira este papel como una lámpara baja: no ilumina el bosque entero, apenas lo suficiente para que sepas que no estás sola en él.\n\nTqm\nLuis G." },
       { "titulo": "Ábrela cuando necesites una sonrisa", "texto": "Texto pendiente." },
       { "titulo": "Léela cuando necesites ánimos", "texto": "Mi querida Ari, sé que ahora mismo quizá todo pesa más de la cuenta y es fácil que la cabeza te haga dudar de tu valor o de lo que has logrado hasta ahora. Por ello quiero prestarte un momento mi mirada sobre ti: Sigo viendo tu esfuerzo, nobleza y las veces que ya saliste adelante incluso cuando no tenías ganas.\n\nLa tristeza no borra lo que eres; solo nubla el paisaje por un rato. No te exijas entenderlo todo hoy, ve paso a paso, con amabilidad hacia ti. Te recuerdo que siempre has sido fuerte con todo.\n\nTe quiero, con cariño,\nLuis G." },
       { "titulo": "Ábrela cuando cumplas 21", "texto": "Texto pendiente.", "desbloqueo": "2028-01-01" }

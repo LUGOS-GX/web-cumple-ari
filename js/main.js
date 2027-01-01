@@ -181,6 +181,7 @@ const scenes = {
     $('iframe', s).src = `https://open.spotify.com/embed/playlist/${P.id}?utm_source=generator&theme=0`;
     $('a.btn', s).href = `https://open.spotify.com/playlist/${P.id}`;
     $('button', s).onclick = next;
+    s.append(duo());
     return s;
   },
   letter() {
@@ -331,9 +332,9 @@ function pintarCupones(cont) {
 }
 
 function abrirCanje(c, cont) {
-  const f = el(`<form class="form" novalidate><h2></h2><p class="nota-c"></p><div class="campos"></div>
+  const f = el(`<form class="form" novalidate><h2></h2><p class="desc-c"></p><p class="nota-c"></p><div class="campos"></div>
     <button class="btn" type="submit" disabled>Enviar por WhatsApp</button></form>`);
-  $('h2', f).textContent = c.titulo; $('.nota-c', f).textContent = c.nota || '';
+  $('h2', f).textContent = c.titulo; $('.desc-c', f).textContent = c.descripcion || ''; $('.nota-c', f).textContent = c.nota || '';
   const campos = [...(c.campos || []), { id: 'hora', etiqueta: 'Hora' }, { id: 'dia', etiqueta: 'Día' }];
   const inputs = {};
   campos.forEach(k => {
@@ -355,6 +356,91 @@ function abrirCanje(c, cont) {
     if (!window.open(url, '_blank', 'noopener')) location.href = url;
   };
   openModal(f);
+}
+
+/* ---------- Loki y Nightwing en 8 bits (pantalla de la playlist) ---------- */
+const SPR = {
+  loki: {
+    pal: { K: "#000", G: "#d9b500", Y: "#ffd60a", S: "#ffdfc4", W: "#fff", D: "#1c1c1c", C: "#e8dfb0", R: "#136f12", L: "#46b043", Z: "#808080" },
+    rows: [
+      "...K........K...",
+      "..KGK......KGK..",
+      "..KGK..KK..KGK..",
+      "..KGGKKGGKKGGK..",
+      "...KGGGGGGGGK...",
+      "..KGGGGYYGGGGK..",
+      "..KDGGGGGGGGDK..",
+      ".KDDSSSSSSSSDDK.",
+      ".KDDSSSSSSSSDDK.",
+      ".KDSWWSSSSWWSDK.",
+      ".KDSWKSSSSWKSDK.",
+      "..KDSSSSSSSSDK..",
+      "...KSSKKKKSSK...",
+      "..KCCKSSSSKCCK..",
+      ".KRRCCLLLLCCRRK.",
+      ".KRRRLLYYLLRRRK.",
+      ".KRRKLLLLLLKRRK.",
+      "..KSKZZZZZZKSK..",
+      "..KGGKGGGGKGGK..",
+      ".KKKKKK..KKKKKK."
+    ],
+    hf: { 11: "..............KKKKKK.", 12: "..............RRRRSSK", 13: "..............RRRRSSK", 14: "...............KKKKK." }
+  },
+  nw: {
+    pal: { K: "#000", B: "#2b2b36", S: "#f7c8a0", W: "#fff", D: "#383844", U: "#0b3bd6", N: "#6a6a78" },
+    rows: [
+      "....KKKKKKKK....",
+      "...KBBBBBBBBK...",
+      "..KBBBBBBBBBBK..",
+      ".KBBBBBBBBBBBBK.",
+      ".KBBBSSSSSBBBBK.",
+      ".KBBSSSSSSSBBBK.",
+      ".KBKKKKKKKKKKBK.",
+      ".KBKWWKKKKWWKBK.",
+      ".KBKWKKKKKWKKBK.",
+      "..KSSSSSSSSSSK..",
+      "...KSSSKKSSSK...",
+      "..KUUKKKKKKUUK..",
+      ".KUUUDKKKKDUUUK.",
+      ".KUDDDUKKUDDDUK.",
+      ".KUDDDDUUDDDDUK.",
+      ".KUDDDDDDDDDDUK.",
+      "..KNKDDDDDDKNK..",
+      "...KDDDDDDDDK...",
+      "...KDDKKKKDDK...",
+      "..KKKKK..KKKKK.."
+    ],
+    hf: { 11: "..............KKKKKK.", 12: "..............DDDDNNK", 13: "..............DUDDNNK", 14: "...............KKKKK." }
+  }
+};
+const CHISPA = { pal: { Y: '#ffd60a', W: '#fff' }, rows: [
+      "...Y...",
+      ".Y.Y.Y.",
+      "..YWY..",
+      "YYWWWYY",
+      "..YWY..",
+      ".Y.Y.Y.",
+      "...Y..."
+    ] };
+function pixelRects(rows, pal) {   // une los píxeles iguales de cada fila para no crear cientos de rectángulos
+  let r = '';
+  rows.forEach((fila, y) => {
+    for (let x = 0; x < fila.length;) {
+      const c = fila[x]; if (c === '.') { x++; continue; }
+      let n = 1; while (fila[x + n] === c) n++;
+      r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`; x += n;
+    }
+  });
+  return r;
+}
+function sprite(d, volteado) {
+  const rows = d.rows.map(r => r.padEnd(21, '.'));
+  const brazo = rows.map((_, y) => d.hf[y] || '.'.repeat(21));
+  return `<svg class="spr${volteado ? ' flip' : ''}" viewBox="0 0 21 20" width="63" height="60" shape-rendering="crispEdges">${pixelRects(rows, d.pal)}<g class="hf">${pixelRects(brazo, d.pal)}</g></svg>`;
+}
+function duo() {
+  const ch = `<svg viewBox="0 0 7 7" width="21" height="21" shape-rendering="crispEdges">${pixelRects(CHISPA.rows, CHISPA.pal)}</svg>`;
+  return el(`<div class="duo" aria-hidden="true"><div class="hero lk"><div class="b">${sprite(SPR.loki)}</div></div><div class="hero nw"><div class="b">${sprite(SPR.nw, true)}</div></div><div class="chispa">${ch}</div></div>`);
 }
 
 /* ---------- TQM: cada toque suelta una rosa ---------- */
