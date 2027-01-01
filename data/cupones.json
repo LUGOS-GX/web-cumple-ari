@@ -14,8 +14,6 @@
       "linea": "Quiero que: {quehacer}" },
     { "id": "cafe", "titulo": "Cupón Bebedera/Café", "usos": 1 },
     { "id": "paseo", "titulo": "Paseo sin rumbo", "usos": 1 },
-    { "id": "anime", "titulo": "Ver Anime/Serie/Película", "usos": 1, "descripcion": "Hacer que Luis vea un programa y emita un informe",
-      "campos": [ { "id": "programa", "etiqueta": "¿Qué quieres que vea?" } ],
-      "linea": "Programa: {programa}" }
+    { "id": "mariokart", "titulo": "Batalla de Mario Kart", "usos": 1, "descripcion": "Espero estés mentalizada para perder" }
   ]
 }
