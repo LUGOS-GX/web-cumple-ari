@@ -359,69 +359,130 @@ function abrirCanje(c, cont) {
 }
 
 /* ---------- Loki y Nightwing en 8 bits (pantalla de la playlist) ---------- */
+// Calcados píxel a píxel de los diseños de referencia. Cada letra es un color de la paleta y "." es transparente.
+// "rows" es el personaje en reposo y "hf" el fotograma con el brazo levantado para chocar la mano.
+const PX = 2;   // tamaño de cada píxel en pantalla (2 = pequeños; pon 3 para hacerlos más grandes)
 const SPR = {
   loki: {
-    pal: { K: "#000", G: "#d9b500", Y: "#ffd60a", S: "#ffdfc4", W: "#fff", D: "#1c1c1c", C: "#e8dfb0", R: "#136f12", L: "#46b043", Z: "#808080" },
+    pal: { K: "#000000", G: "#d7b801", Y: "#fefefe", S: "#19191a", W: "#ffd802", D: "#fedebf", C: "#126e14", R: "#e8dea6", L: "#42ae42", Z: "#767777" },
     rows: [
-      "...K........K...",
-      "..KGK......KGK..",
-      "..KGK..KK..KGK..",
-      "..KGGKKGGKKGGK..",
-      "...KGGGGGGGGK...",
-      "..KGGGGYYGGGGK..",
-      "..KDGGGGGGGGDK..",
-      ".KDDSSSSSSSSDDK.",
-      ".KDDSSSSSSSSDDK.",
-      ".KDSWWSSSSWWSDK.",
-      ".KDSWKSSSSWKSDK.",
-      "..KDSSSSSSSSDK..",
-      "...KSSKKKKSSK...",
-      "..KCCKSSSSKCCK..",
-      ".KRRCCLLLLCCRRK.",
-      ".KRRRLLYYLLRRRK.",
-      ".KRRKLLLLLLKRRK.",
-      "..KSKZZZZZZKSK..",
-      "..KGGKGGGGKGGK..",
-      ".KKKKKK..KKKKKK."
+      "..........KK...KK.......",
+      ".........KGGK.KGGK......",
+      "..........KGGKYKGGK.....",
+      "..........KGGKKKGGK.....",
+      ".......KKKKGGKGKGGK.....",
+      "......KSSGGGSSSGGK......",
+      ".....KSGGGGGGSGGK.......",
+      ".....KGGGGGGGWGGK.......",
+      "....KSGGGDDDGGGDK.......",
+      "....KSGGDDSSDDDSK.......",
+      "....KSGGDDYKKDKYK.......",
+      "...KSSGGDDYKKDKYK.......",
+      "...KSSKGGKDYYDYDK.......",
+      "....KKKKGDKKKDDKK.......",
+      "...KCRRRKDDDDDKRCK......",
+      "..KCCCRRRKKKKKRCCCK.....",
+      ".KCCCCKRRGDGRRKCCCCK....",
+      ".KCCCKKCRLGLRCKKCCCK....",
+      ".KCCCKKCRLLLRCKKCCCK....",
+      ".KGSDKKCCLLLCCKKDSGK....",
+      ".KSDDKKCGLLLGCKKDDSK....",
+      "..KKKYKCGZZZGCKYKKK.....",
+      ".....KGGZSSSZGGK........",
+      "....KGSSSSKSSSSGK.......",
+      "...KSGGSSKCKSSGGSK......",
+      ".KKGGGGGKKKKKGGGGGKK....",
+      "KSSSSGGGKYYYKGGGSSSSK...",
+      "KKKKKKKKKYYYKKKKKKKKK..."
     ],
-    hf: { 11: "..............KKKKKK.", 12: "..............RRRRSSK", 13: "..............RRRRSSK", 14: "...............KKKKK." }
+    hf: [
+      "..........KK...KK.......",
+      ".........KGGK.KGGK......",
+      "..........KGGKYKGGK.....",
+      "..........KGGKKKGGK.....",
+      ".......KKKKGGKGKGGK.....",
+      "......KSSGGGSSSGGK......",
+      ".....KSGGGGGGSGGK.......",
+      ".....KGGGGGGGWGGK.......",
+      "....KSGGGDDDGGGDK.......",
+      "....KSGGDDSSDDDSK.......",
+      "....KSGGDDYKKDKYK.......",
+      "...KSSGGDDYKKDKYK.......",
+      "...KSSKGGKDYYDYDK.......",
+      "....KKKKGDKKKDDKKKKKKKKK",
+      "...KCRRRKDDDDDKCCCCCGDDK",
+      "..KCCCRRRKKKKKRCCCCCGDDK",
+      ".KCCCCKRRGDGRRKCCCCCGDDK",
+      ".KCCCKKCRLGLRCKKKKKKKKKK",
+      ".KCCCKKCRLLLRCK.........",
+      ".KGSDKKCCLLLCCK.........",
+      ".KSDDKKCGLLLGCK.........",
+      "..KKKYKCGZZZGCK.........",
+      ".....KGGZSSSZGGK........",
+      "....KGSSSSKSSSSGK.......",
+      "...KSGGSSKCKSSGGSK......",
+      ".KKGGGGGKKKKKGGGGGKK....",
+      "KSSSSGGGKYYYKGGGSSSSK...",
+      "KKKKKKKKKYYYKKKKKKKKK..."
+    ]
   },
   nw: {
-    pal: { K: "#000", B: "#2b2b36", S: "#f7c8a0", W: "#fff", D: "#383844", U: "#0b3bd6", N: "#6a6a78" },
+    pal: { K: "#000000", G: "#161615", Y: "#feb784", S: "#252626", W: "#ffffff", D: "#0139c8" },
     rows: [
-      "....KKKKKKKK....",
-      "...KBBBBBBBBK...",
-      "..KBBBBBBBBBBK..",
-      ".KBBBBBBBBBBBBK.",
-      ".KBBBSSSSSBBBBK.",
-      ".KBBSSSSSSSBBBK.",
-      ".KBKKKKKKKKKKBK.",
-      ".KBKWWKKKKWWKBK.",
-      ".KBKWKKKKKWKKBK.",
-      "..KSSSSSSSSSSK..",
-      "...KSSSKKSSSK...",
-      "..KUUKKKKKKUUK..",
-      ".KUUUDKKKKDUUUK.",
-      ".KUDDDUKKUDDDUK.",
-      ".KUDDDDUUDDDDUK.",
-      ".KUDDDDDDDDDDUK.",
-      "..KNKDDDDDDKNK..",
-      "...KDDDDDDDDK...",
-      "...KDDKKKKDDK...",
-      "..KKKKK..KKKKK.."
+      "........KKKKKKK.........",
+      ".......KGGGGGGGK........",
+      "......KGGGGGGGGGK.......",
+      ".....KGGGGGGGGGGGK......",
+      ".....KGGGGGYGYGGGK......",
+      ".....KGGGGSYYYYGGK......",
+      ".....KGYGSSSYYYSK.......",
+      ".....KGYGSWWSYSWK.......",
+      ".....KGYYSWWWSWWK.......",
+      ".....KKYYYSSSYSSK.......",
+      "...KKDDKYKKYYYYKDK......",
+      "..KDDDDDKYYYYYKDDDK.....",
+      "..KDSSSDDKKKKKDDSDK.....",
+      ".KDSSSKSDDSSSDDSSSDK....",
+      ".KDSKKKSSDDSDDKKKSDK....",
+      ".KDSSKKSSSDDDSKKSSDK....",
+      ".KDSSKKSSSSDSSKKSSDK....",
+      "..KKK.KSSSSSSSK.KKK.....",
+      ".....KSSSSSSSSSK........",
+      "....KSSSSSKSSSSSK.......",
+      "...KKSSSSK.KSSSSKK......",
+      ".KKSSSSSK...KSSSSSKK....",
+      "KSSSSSSSK...KSSSSSSSK...",
+      "KKKKKKKKK...KKKKKKKKK..."
     ],
-    hf: { 11: "..............KKKKKK.", 12: "..............DDDDNNK", 13: "..............DUDDNNK", 14: "...............KKKKK." }
+    hf: [
+      "........KKKKKKK.........",
+      ".......KGGGGGGGK........",
+      "......KGGGGGGGGGK.......",
+      ".....KGGGGGGGGGGGK......",
+      ".....KGGGGGYGYGGGK......",
+      ".....KGGGGSYYYYGGK......",
+      ".....KGYGSSSYYYSK.......",
+      ".....KGYGSWWSYSWK.......",
+      ".....KGYYSWWWSWWK.......",
+      ".....KKYYYSSSYSKKKKKKKKK",
+      "...KKDDKYKKYYYYDDDDDDSSK",
+      "..KDDDDDKYYYYYKSSSSSDSSK",
+      "..KDSSSDDKKKKKDSSSSSDSSK",
+      ".KDSSSKSDDSSSDKKKKKKKKKK",
+      ".KDSKKKSSDDSDDK.........",
+      ".KDSSKKSSSDDDSK.........",
+      ".KDSSKKSSSSDSSK.........",
+      "..KKK.KSSSSSSSK.........",
+      ".....KSSSSSSSSSK........",
+      "....KSSSSSKSSSSSK.......",
+      "...KKSSSSK.KSSSSKK......",
+      ".KKSSSSSK...KSSSSSKK....",
+      "KSSSSSSSK...KSSSSSSSK...",
+      "KKKKKKKKK...KKKKKKKKK..."
+    ]
   }
 };
-const CHISPA = { pal: { Y: '#ffd60a', W: '#fff' }, rows: [
-      "...Y...",
-      ".Y.Y.Y.",
-      "..YWY..",
-      "YYWWWYY",
-      "..YWY..",
-      ".Y.Y.Y.",
-      "...Y..."
-    ] };
+const CHISPA = { pal: { Y: '#ffd60a', W: '#fff' }, rows: ["...Y...", ".Y.Y.Y.", "..YWY..", "YYWWWYY", "..YWY..", ".Y.Y.Y.", "...Y..."] };
 function pixelRects(rows, pal) {   // une los píxeles iguales de cada fila para no crear cientos de rectángulos
   let r = '';
   rows.forEach((fila, y) => {
@@ -434,13 +495,13 @@ function pixelRects(rows, pal) {   // une los píxeles iguales de cada fila para
   return r;
 }
 function sprite(d, volteado) {
-  const rows = d.rows.map(r => r.padEnd(21, '.'));
-  const brazo = rows.map((_, y) => d.hf[y] || '.'.repeat(21));
-  return `<svg class="spr${volteado ? ' flip' : ''}" viewBox="0 0 21 20" width="63" height="60" shape-rendering="crispEdges">${pixelRects(rows, d.pal)}<g class="hf">${pixelRects(brazo, d.pal)}</g></svg>`;
+  const w = d.rows[0].length, h = d.rows.length;
+  return `<svg class="spr${volteado ? ' flip' : ''}" viewBox="0 0 ${w} ${h}" width="${w * PX}" height="${h * PX}" shape-rendering="crispEdges"><g class="rp">${pixelRects(d.rows, d.pal)}</g><g class="hf">${pixelRects(d.hf, d.pal)}</g></svg>`;
 }
 function duo() {
-  const ch = `<svg viewBox="0 0 7 7" width="21" height="21" shape-rendering="crispEdges">${pixelRects(CHISPA.rows, CHISPA.pal)}</svg>`;
-  return el(`<div class="duo" aria-hidden="true"><div class="hero lk"><div class="b">${sprite(SPR.loki)}</div></div><div class="hero nw"><div class="b">${sprite(SPR.nw, true)}</div></div><div class="chispa">${ch}</div></div>`);
+  const w = SPR.loki.rows[0].length;   // ancho de cada personaje en píxeles
+  const ch = `<svg viewBox="0 0 7 7" width="${7 * PX}" height="${7 * PX}" shape-rendering="crispEdges">${pixelRects(CHISPA.rows, CHISPA.pal)}</svg>`;
+  return el(`<div class="duo" aria-hidden="true" style="--px:${PX}px"><div class="hero lk"><div class="b">${sprite(SPR.loki)}</div></div><div class="hero nw"><div class="b">${sprite(SPR.nw, true)}</div></div><div class="chispa" style="left:${8 + w * PX - 3.5 * PX}px;top:${6 + 6 * PX}px">${ch}</div></div>`);
 }
 
 /* ---------- TQM: cada toque suelta una rosa ---------- */

@@ -66,6 +66,42 @@
         "fecha": "2026-12-15",
         "descripcion": "Tú juzgándome por algo de seguro",
         "pos": "85% 50%"
+      },
+      {
+        "foto": "assets/img/foto-16.webp",
+        "fecha": "2026-08-20",
+        "descripcion": "Recién Operada donde Adriana csmm",
+        "pos": "30% 50%"
+      },
+      {
+        "foto": "assets/img/foto-17.webp",
+        "fecha": "2026-11-04",
+        "descripcion": "Una miss en Mcdonald's (?) (otro sticker horrible csm)",
+        "pos": "50% 40%"
+      },
+      {
+        "foto": "assets/img/foto-18.webp",
+        "fecha": "2026-12-14",
+        "descripcion": "FELIZ NAVIDAD!!!1!!1 (No era navidad kkjj)",
+        "pos": "50% 50%"
+      },
+      {
+        "foto": "assets/img/foto-19.webp",
+        "fecha": "2026-12-26",
+        "descripcion": "YING Y YANG",
+        "pos": "50% 40%"
+      },
+      {
+        "foto": "assets/img/foto-20.webp",
+        "fecha": "2026-12-29",
+        "descripcion": "La nota del morro",
+        "pos": "50% 55%"
+      },
+      {
+        "foto": "assets/img/foto-21.webp",
+        "fecha": "2026-12-20",
+        "descripcion": "¿En qué pensabas?",
+        "pos": "50% 80%"
       }
     ]
   }
