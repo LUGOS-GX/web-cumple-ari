@@ -102,6 +102,60 @@
         "fecha": "2026-12-20",
         "descripcion": "¿En qué pensabas?",
         "pos": "50% 80%"
+      },
+      {
+        "foto": "assets/img/foto-22.webp",
+        "fecha": "2026-05-18",
+        "descripcion": "Aquel día que me contaste varias mierdas que hizo tu ex en pleno Pan de tata",
+        "pos": "40% 50%"
+      },
+      {
+        "foto": "assets/img/foto-23.webp",
+        "fecha": "2025-07-23",
+        "descripcion": "Esa vez que fuimos a pedir hielo y te pedí que lo hicieras tú pq me daba pena csmmm",
+        "pos": "35% 50%"
+      },
+      {
+        "foto": "assets/img/foto-24.webp",
+        "fecha": "2025-07-18",
+        "descripcion": "Bizza pre-margarita (o post (?) idk)",
+        "pos": "15% 60%"
+      },
+      {
+        "foto": "assets/img/foto-25.webp",
+        "fecha": "2026-12-04",
+        "descripcion": "Alcohólicos anónimos (Antes del coñazo)",
+        "pos": "50% 50%"
+      },
+      {
+        "foto": "assets/img/foto-26.webp",
+        "fecha": "2026-12-04",
+        "descripcion": "Puro broder (por ahí te dijeron dizq Gasparín wtff)",
+        "pos": "50% 35%"
+      },
+      {
+        "foto": "assets/img/foto-27.webp",
+        "fecha": "2026-12-26",
+        "descripcion": "Antes de ver la peor mierda que ha hecho marvel csm (Y DALEEEE CON LOS STICKERS AAAAA)",
+        "pos": "50% 40%"
+      },
+      {
+        "foto": "assets/img/foto-28.webp",
+        "fecha": "2026-07-17",
+        "descripcion": "#ModoTesis (aquí empezó todo)",
+        "pos": "60% 50%"
+      },
+      {
+        "foto": "assets/img/foto-29.webp",
+        "fecha": "2026-04-20",
+        "descripcion": "Cuando el mesonero te intentó echar los perros JASKAJAKA",
+        "pos": "45% 50%"
+      },
+      {
+        "foto": "assets/img/foto-30.webp",
+        "fecha": "2025-06-14",
+        "descripcion": "quesi la última vez que te vi con rulos",
+        "pos": "50% 25%"
       }
     ]
   }

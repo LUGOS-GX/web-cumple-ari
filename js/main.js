@@ -277,25 +277,31 @@ function tablaIntentos() {
 }
 
 /* ---------- galería completa ---------- */
-function openGaleria() {
+function openGaleria(yPrev) {   // yPrev: posición del scroll a recuperar al volver de una foto
   const fotos = [
     ...C.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion || f.frase, pos: f.pos })),
     ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion, pos: f.pos }))
   ];
   const ver = f => {
+    const y = $('.modal-box').scrollTop;   // dónde estaba la cuadrícula
     const v = el(`<div class="grande"><div class="foto"></div><p class="fecha"></p><p class="desc"></p><button class="btn ghost">Volver</button></div>`);
     if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.desc; $('.foto', v).append(i); }
     $('.fecha', v).textContent = f.fecha ? fmtFecha(f.fecha) : ''; $('.desc', v).textContent = f.desc;
-    $('button', v).onclick = openGaleria; openModal(v);
+    $('button', v).onclick = () => openGaleria(y); openModal(v);
   };
   const box = el(`<div style="display:grid;gap:1rem"><h2></h2><div class="grid"></div></div>`);
   $('h2', box).textContent = C.extras.galeria.titulo;
   fotos.forEach(f => {
     const b = el(`<button class="mini"></button>`); b.setAttribute('aria-label', f.desc);
-    if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.desc; i.loading = 'lazy'; if (f.pos) i.style.objectPosition = f.pos; b.append(i); }
+    if (f.foto) {   // la cuadrícula usa miniaturas livianas (assets/img/t/); si faltara una, cae a la foto completa
+      const i = new Image(); i.onerror = () => { i.onerror = null; i.src = f.foto; };
+      i.src = f.foto.replace('assets/img/', 'assets/img/t/'); i.alt = f.desc; i.loading = 'lazy';
+      if (f.pos) i.style.objectPosition = f.pos; b.append(i);
+    }
     b.onclick = () => ver(f); $('.grid', box).append(b);
   });
   openModal(box);
+  $('.modal-box').scrollTop = typeof yPrev === 'number' ? yPrev : 0;
 }
 
 /* ---------- progreso: ¿ya completó el recorrido? ---------- */
