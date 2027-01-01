@@ -142,7 +142,7 @@
         "opciones": [
           "Cabezón",
           "Simpático",
-          "Husband Material",
+          "Panita",
           "Asqueroso"
         ],
         "correctas": [
@@ -201,7 +201,7 @@
     "fotos": [
       { "foto": "assets/img/foto-1.webp", "fecha": "2025-01-18", "frase": "The night we met", "pos": "50% 65%" },
       { "foto": "assets/img/foto-6.webp", "fecha": "2026-05-23", "frase": "Master Chef in the \"happy\" making", "pos": "50% 55%" },
-      { "foto": "assets/img/foto-2.webp", "fecha": "2026-09-20", "frase": "Primera rumba juntos sin el grupo (Kamelot) (Cara clásica de sueño del chamo)", "pos": "50% 25%" },
+      { "foto": "assets/img/foto-2.webp", "fecha": "2026-09-20", "frase": "Primer Kamelot juntos (Cara clásica del chamo)", "pos": "50% 25%" },
       { "foto": "assets/img/foto-3.webp", "fecha": "2026-10-30", "frase": "Nightwing culón", "pos": "50% 68%" },
       { "foto": "assets/img/foto-4.webp", "fecha": "2026-12-26", "frase": "Goofy ass nigg & shawty", "pos": "50% 85%" }
     ],
