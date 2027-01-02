@@ -57,8 +57,8 @@ p{line-height:1.6;max-width:34ch}
 .lista .btn[disabled]{background:var(--carbon);color:#fff8;cursor:not-allowed}
 .modal{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:1rem;z-index:10}
 .modal[hidden]{display:none}
-.modal-box{background:var(--negro);border:1px solid var(--rojo);width:min(94vw,480px);max-height:88vh;overflow:auto;padding:2rem 1.3rem 1.5rem;position:relative;text-align:center;display:grid;gap:1rem}
-.modal-x{position:absolute;top:.4rem;right:.8rem;background:none;border:0;color:var(--hueso);font-size:2rem;cursor:pointer}
+.modal-box{background:var(--negro);border:1px solid var(--rojo);width:min(94vw,480px);max-height:88vh;overflow:hidden;position:relative;text-align:center;display:flex;flex-direction:column}
+.modal-x{position:absolute;top:.5rem;right:.6rem;z-index:2;width:2.2rem;height:2.2rem;padding:0;display:grid;place-items:center;border-radius:50%;background:#0a0a0acc;border:1px solid #fff3;color:var(--hueso);font-size:1.5rem;line-height:1;cursor:pointer}
 .tarta{width:220px;display:grid;justify-items:center}
 .velas{display:flex;gap:2.2rem;margin-bottom:-2px}
 .vela{position:relative;width:26px;height:64px;background:var(--hueso);color:var(--rojo);border:0;border-radius:3px 3px 0 0;
@@ -141,5 +141,11 @@ a.btn[hidden]{display:none}
 @keyframes rp{0%,69%{visibility:visible}70%,87%{visibility:hidden}88%,100%{visibility:visible}}
 @keyframes hf{0%,69%{visibility:hidden}70%,87%{visibility:visible}88%,100%{visibility:hidden}}
 @keyframes chispa{0%,71%{opacity:0}72%,85%{opacity:1}86%,100%{opacity:0}}
+#modal-body{overflow:auto;min-height:0;padding:2rem 1.3rem 1.5rem}   /* solo el contenido se desplaza: la X queda siempre a la vista */
+.modal[data-tam=galeria] .modal-box{max-height:80vh}
+@media (min-width:700px){
+  .modal[data-tam=galeria] .modal-box{width:min(92vw,680px);max-height:74vh}
+  .modal[data-tam=galeria] .grid{grid-template-columns:repeat(4,1fr)}
+}
 .stub{opacity:.6;font-style:italic}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

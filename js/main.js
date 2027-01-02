@@ -29,9 +29,10 @@ function typewriter(target, text, speed, done) {
     if (k >= text.length) { clearInterval(t); target.classList.remove('cursor'); done && done(); }
   }, speed);
 }
-function openModal(node, fijo = false) { mBody.replaceChildren(node); modal.classList.toggle('fijo', fijo); modal.hidden = false; }   // fijo: solo se cierra con sus propios botones
+function openModal(node, fijo = false) { mBody.replaceChildren(node); modal.classList.toggle('fijo', fijo); modal.dataset.tam = node.dataset.tam || ''; modal.hidden = false; }   // fijo: solo se cierra con sus propios botones
 $('#modal-close').onclick = () => { if (!modal.classList.contains('fijo')) modal.hidden = true; };
 modal.onclick = e => { if (e.target === modal && !modal.classList.contains('fijo')) modal.hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden && !modal.classList.contains('fijo')) modal.hidden = true; });
 const stub = (titulo, msg) => () => {
   const s = el(`<section class="scene"><h2></h2><p class="stub"></p><button class="btn">Continuar</button></section>`);
   $('h2', s).textContent = titulo; $('p', s).textContent = msg; $('button', s).onclick = next; return s;
@@ -283,14 +284,14 @@ function openGaleria(yPrev) {   // yPrev: posición del scroll a recuperar al vo
     ...C.extras.galeria.fotos.map(f => ({ foto: f.foto, fecha: f.fecha, desc: f.descripcion, pos: f.pos }))
   ];
   const ver = f => {
-    const y = $('.modal-box').scrollTop;   // dónde estaba la cuadrícula
+    const y = mBody.scrollTop;   // dónde estaba la cuadrícula
     const v = el(`<div class="grande"><div class="foto"></div><p class="fecha"></p><p class="desc"></p><button class="btn ghost">Volver</button></div>`);
     if (f.foto) { const i = new Image(); reintentar(i, f.foto); i.src = f.foto; i.alt = f.desc; $('.foto', v).append(i); }
     $('.fecha', v).textContent = f.fecha ? fmtFecha(f.fecha) : ''; $('.desc', v).textContent = f.desc;
-    $('button', v).onclick = () => openGaleria(y); openModal(v);
+    v.dataset.tam = 'galeria'; $('button', v).onclick = () => openGaleria(y); openModal(v);
   };
   const box = el(`<div style="display:grid;gap:1rem"><h2></h2><div class="grid"></div></div>`);
-  $('h2', box).textContent = C.extras.galeria.titulo;
+  box.dataset.tam = 'galeria'; $('h2', box).textContent = C.extras.galeria.titulo;
   fotos.forEach(f => {
     const b = el(`<button class="mini"></button>`); b.setAttribute('aria-label', f.desc);
     if (f.foto) {   // la cuadrícula usa miniaturas livianas (assets/img/t/); si faltara una, cae a la foto completa
@@ -301,7 +302,7 @@ function openGaleria(yPrev) {   // yPrev: posición del scroll a recuperar al vo
     b.onclick = () => ver(f); $('.grid', box).append(b);
   });
   openModal(box);
-  $('.modal-box').scrollTop = typeof yPrev === 'number' ? yPrev : 0;
+  mBody.scrollTop = typeof yPrev === 'number' ? yPrev : 0;
 }
 
 /* ---------- progreso: ¿ya completó el recorrido? ---------- */
